@@ -92,3 +92,12 @@
 - Chưa thử trên máy thật. Chưa thử trên iOS 17–25, nơi giao diện dùng đường dự phòng material thay cho `glassEffect`.
 
 **Why:** Yêu cầu trực tiếp của chủ dự án; giao diện đẹp giúp đội PR chịu dùng thay Canva.
+
+### 6. Đưa lên GitHub + cài thử lên iPad thật (2026-12-05)
+
+- Commit đầu `fa974c6`, push lên repo **riêng tư** https://github.com/tuannhh/MISA-watermark-iphone (remote `origin`, nhánh `main`).
+- Chủ dự án cắm iPad gen 10 (iPadOS 18.7.8) và bật Chế độ nhà phát triển. Đã thêm tài khoản team MISA JSC vào Xcode, nhưng tài khoản này thiếu quyền Certificates, Identifiers & Profiles nên chưa ký được bằng team MISA (chi tiết và cách gỡ ở `07-deployment-infrastructure.md`). Đang chờ Admin MISA cấp quyền.
+- Tạm thời ký bằng Personal Team với bundle ID tạm `dev.personal.misawatermark.riêng` (truyền qua dòng lệnh, không sửa project). Build và cài lên iPad thành công. App chỉ mở được sau khi người dùng bấm Tin cậy chứng chỉ trên iPad.
+
+**Why:** Chủ dự án không có iPhone, cần thử trên máy thật trong lúc chờ quyền team MISA.
+

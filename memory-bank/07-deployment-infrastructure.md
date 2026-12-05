@@ -30,6 +30,29 @@ swift Tools/make-brand-assets.swift
 
 Thư mục `build/` đã được `.gitignore`.
 
+## Cài thử lên iPad thật bằng tài khoản cá nhân (tạm thời)
+
+Dùng khi chưa ký được bằng team MISA (xem mục "Vướng mắc ký app" bên dưới). Team và bundle ID truyền qua dòng lệnh, **không sửa project**, nên không ảnh hưởng git:
+
+```bash
+xcodebuild -project MISAWatermark.xcodeproj -scheme MISAWatermark -configuration Debug \
+  -destination 'id=<UDID iPad>' -derivedDataPath build/DeviceData \
+  -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
+  DEVELOPMENT_TEAM=<mã Personal Team> CODE_SIGN_STYLE=Automatic \
+  PRODUCT_BUNDLE_IDENTIFIER=dev.personal.misawatermark.t<mã team viết thường> build
+xcrun devicectl device install app --device <UDID iPad> build/DeviceData/Build/Products/Debug-iphoneos/MISAWatermark.app
+xcrun devicectl device process launch --device <UDID iPad> <bundle ID ở trên>
+```
+
+- Lần đầu mở, iPad báo lỗi "profile has not been explicitly trusted". Trên iPad vào Cài đặt › Cài đặt chung › Quản lý VPN & Thiết bị, chọn chứng chỉ "Apple Development: …" rồi bấm Tin cậy.
+- App ký bằng Personal Team **hết hạn sau 7 ngày**, khi đó phải cài lại. `xcrun devicectl list devices` dùng để xem UDID và trạng thái Chế độ nhà phát triển.
+
+## Vướng mắc ký app bằng team MISA (2026-12-05)
+
+- Tài khoản chủ dự án là thành viên team **MISA JSC** với vai trò **Developer**, nhưng chưa có quyền **Access to Certificates, Identifiers & Profiles** (Xcode › Settings › Apple Accounts hiện dấu ❌ ở dòng đó). Vì vậy ô Team trong Signing & Capabilities không hiện MISA JSC.
+- Cách gỡ: Admin team vào App Store Connect › Users and Access, chọn tài khoản đó, tích quyền trên ở mục Developer Resources. Sau đó trong Xcode gỡ rồi thêm lại tài khoản, khởi động lại Xcode, chọn Team MISA JSC.
+- iPad test của chủ dự án: iPad (10th generation), iPadOS 18.7.8.
+
 ## Cấu hình định danh
 
 | Mục | Giá trị hiện tại | Ghi chú |
