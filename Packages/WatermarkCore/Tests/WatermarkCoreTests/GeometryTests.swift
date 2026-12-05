@@ -40,7 +40,7 @@ struct GeometryTests {
         #expect(o.dpi == 1200)
         #expect(o.quality == 1)
         let nan = ExportOptions(targetWidth: nil, allowUpscale: false, dpi: 1, format: .heic, quality: .nan, stripLocation: false).validated()
-        #expect(nan.quality == 0.9)
+        #expect(nan.quality == 1)
         #expect(nan.dpi == 72)
     }
 

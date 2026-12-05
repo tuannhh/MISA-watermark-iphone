@@ -47,7 +47,7 @@ misa-watermark/
 │   ├── Services/                   kho mẫu, thiết lập, phiên ảnh, xuất hàng loạt, lưu Ảnh
 │   ├── Views/                      các màn SwiftUI + Components dùng chung
 │   ├── Resources/                  misa-agentic-ai.png (watermark mặc định)
-│   └── Assets.xcassets/            AppIcon (sáng + tối), MISALogo (sáng + tối), AccentColor
+│   └── Assets.xcassets/            AppIcon (sáng + tối), MISALogoFull (logo có khẩu hiệu, sáng + tối), AccentColor
 ├── Packages/WatermarkCore/         lõi xử lý ảnh + test + wmcli
 ├── Tools/make-brand-assets.swift   dựng logo MISA trong app + icon app 1024×1024
 ├── Tools/misa-logo-source*.png     logo MISA chính thức (bản nền sáng, bản nền tối)

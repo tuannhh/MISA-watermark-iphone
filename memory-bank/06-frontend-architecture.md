@@ -10,9 +10,9 @@ Chủ dự án chê bản đầu "đơn giản như Windows 98" và yêu cầu k
 - **Thẻ kính**: `.glassCard()`. Từ iOS 26 dùng `glassEffect(.regular)` (Liquid Glass thật). iOS 17–25 dùng `ultraThinMaterial` cộng viền sáng `GlassEdge`. Hàng trong Form/List dùng `.glassRows()` (nền `regularMaterial`).
 - **Ô bên trong thẻ**: `.tile()`, gồm nền `Brand.tileFill` và viền `Brand.hairline`. Không lồng kính trong kính.
 - **Nút chính**: `BrandButtonStyle`, hình viên thuốc, nền dải màu băng watermark MISA (`Brand.gradient` xanh lá → xanh dương), vệt sáng nửa trên. Khi chưa bấm được thì nền là kính mờ đặc. Nút "Xuất" dùng `.bottomBar` (iOS 26: `safeAreaBar` có mờ dần ở mép).
-- **Logo MISA** ở giữa thanh điều hướng (`BrandLogoToolbar`, asset `MISALogo`). Quy tắc thương hiệu do chủ dự án chốt: **nền sáng/màu nhẹ thì dùng logo bản light** (chữ đen, S đỏ). Chỉ chế độ tối mới dùng logo bản dark (chữ trắng toàn bộ). Logo trong app bỏ dòng khẩu hiệu vì quá nhỏ.
+- **Logo MISA đầy đủ có khẩu hiệu** "Tin cậy – Tiện ích – Tận tình" ở giữa thanh điều hướng (`App/BrandLogoToolbar.swift`, asset `MISALogoFull`; cao 40 pt trên iPad, 32 pt trên iPhone). Chủ dự án chọn kiểu này (mẫu 1 trong 3 mẫu) ngày 2026-12-06 và chấp nhận khẩu hiệu nhỏ trên iPhone. Quy tắc thương hiệu do chủ dự án chốt: **nền sáng/màu nhẹ thì dùng logo bản light** (chữ đen, S đỏ). Chỉ chế độ tối mới dùng logo bản dark (chữ trắng toàn bộ).
 - **Bước 1-2-3** trên màn chính: `StepHeader`, vòng số có nền dải màu thương hiệu.
-- **Icon app**: nền trắng → xanh rất nhạt, logo MISA ở giữa, băng xanh lá → xanh dương ở đáy (gợi băng watermark). Có bản tối riêng. Dựng bằng `Tools/make-brand-assets.swift`.
+- **Icon app**: nền trắng → xanh rất nhạt, logo MISA **đủ khẩu hiệu** ở giữa (rộng 80% icon, chủ dự án yêu cầu 2026-12-06), băng xanh lá → xanh dương ở đáy (gợi băng watermark). Có bản tối riêng. Dựng bằng `Tools/make-brand-assets.swift`.
 
 ## Cỡ chữ theo máy (Dynamic Type)
 

@@ -195,26 +195,6 @@ extension StepHeader where Trailing == EmptyView {
     }
 }
 
-/// Logo MISA ở giữa thanh điều hướng.
-struct BrandLogoToolbar: ToolbarContent {
-    var body: some ToolbarContent {
-        if #available(iOS 26.0, *) {
-            ToolbarItem(placement: .principal) { logo }
-                .sharedBackgroundVisibility(.hidden)
-        } else {
-            ToolbarItem(placement: .principal) { logo }
-        }
-    }
-
-    private var logo: some View {
-        Image("MISALogo")
-            .resizable()
-            .scaledToFit()
-            .frame(height: 20)
-            .accessibilityLabel("MISA")
-    }
-}
-
 // MARK: - Tiện ích
 
 extension View {

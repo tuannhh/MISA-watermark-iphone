@@ -101,3 +101,12 @@
 
 **Why:** Chủ dự án không có iPhone, cần thử trên máy thật trong lúc chờ quyền team MISA.
 
+
+### 7. Chốt logo đầu trang + chất lượng xuất 100% (2026-12-06)
+
+- Chủ dự án xem 3 mẫu đặt logo MISA có khẩu hiệu và chọn **mẫu 1**: logo đầy đủ ở giữa thanh điều hướng. Đã bỏ hai mẫu còn lại (thẻ thương hiệu, logo lớn căn giữa) và tham số `-brandHeaderStyle`. Code ở `App/BrandLogoToolbar.swift`. Asset `MISALogo` (chỉ chữ) đã xoá; chữ MISA vẫn được cắt riêng trong `Tools/make-brand-assets.swift` để làm icon app.
+- Chất lượng xuất mặc định đổi từ 90% lên **100%** (`ExportOptions.default`; giá trị hỏng cũng rơi về 1.0). Bản đã cài từ trước (lưu 90%) được nâng lên 100% **một lần** khi mở app (cờ `export.migratedQuality100`); sau đó người dùng tự hạ thì app tôn trọng.
+- Watermark "MISA – Agentic AI" (`Resources/misa-agentic-ai.png`) đóng sẵn trong app: cài mới là có và được chọn ngay. Đã kiểm chứng bằng cách gỡ rồi cài lại trên Simulator.
+- Vẽ 3 mẫu icon app mới không dùng logo MISA (dải băng trên ảnh, giọt nước + dấu tích, chồng ảnh + chữ W), để ở `build/logo-concepts/` (không vào git). Chủ dự án quyết **giữ icon MISA**, nhưng icon phải có đủ khẩu hiệu: icon giờ dùng logo đầy đủ, rộng 80%, khẩu hiệu vẫn đọc được trên màn hình chính iPhone.
+
+**Why:** Chủ dự án muốn logo có đủ khẩu hiệu "Tin cậy – Tiện ích – Tận tình", ảnh xuất nét nhất, và watermark có sẵn ngay lần tải đầu.

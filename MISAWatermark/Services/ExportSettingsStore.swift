@@ -8,6 +8,8 @@ import WatermarkCore
 final class ExportSettingsStore {
     private static let optionsKey = "export.options"
     private static let saveToPhotosKey = "export.saveToPhotos"
+    /// Đánh dấu đã nâng chất lượng xuất của bản cài cũ (mặc định cũ 90%) lên 100%, chỉ làm một lần.
+    private static let quality100Key = "export.migratedQuality100"
 
     var options: ExportOptions {
         didSet {
@@ -26,10 +28,17 @@ final class ExportSettingsStore {
         self.defaults = defaults
         if let data = defaults.data(forKey: Self.optionsKey),
            let saved = try? JSONDecoder().decode(ExportOptions.self, from: data) {
-            options = saved.validated()
+            var migrated = saved.validated()
+            if !defaults.bool(forKey: Self.quality100Key) {
+                migrated.quality = 1.0
+                // didSet không chạy trong init, nên tự ghi lại.
+                if let data = try? JSONEncoder().encode(migrated) { defaults.set(data, forKey: Self.optionsKey) }
+            }
+            options = migrated
         } else {
             options = .default
         }
+        defaults.set(true, forKey: Self.quality100Key)
         saveToPhotos = defaults.object(forKey: Self.saveToPhotosKey) as? Bool ?? true
     }
 

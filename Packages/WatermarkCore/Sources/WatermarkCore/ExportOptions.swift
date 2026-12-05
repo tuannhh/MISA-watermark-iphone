@@ -20,7 +20,7 @@ public struct ExportOptions: Codable, Equatable, Sendable {
     /// DPI ghi vào thông tin file (chỉ là siêu dữ liệu dùng khi in, không đổi số pixel).
     public var dpi: Int
     public var format: OutputFormat
-    /// Chất lượng nén 0.5…1.0.
+    /// Chất lượng nén 0.5…1.0. Mặc định 1.0 (100%, nét nhất).
     public var quality: Double
     /// Xoá toạ độ GPS và địa danh trong siêu dữ liệu ảnh.
     public var stripLocation: Bool
@@ -30,7 +30,7 @@ public struct ExportOptions: Codable, Equatable, Sendable {
     public static let qualityRange = 0.5...1.0
 
     public static let `default` = ExportOptions(
-        targetWidth: nil, allowUpscale: false, dpi: 72, format: .jpeg, quality: 0.9, stripLocation: true
+        targetWidth: nil, allowUpscale: false, dpi: 72, format: .jpeg, quality: 1.0, stripLocation: true
     )
 
     public init(targetWidth: Int?, allowUpscale: Bool, dpi: Int, format: OutputFormat, quality: Double, stripLocation: Bool) {
@@ -47,7 +47,7 @@ public struct ExportOptions: Codable, Equatable, Sendable {
         var copy = self
         copy.targetWidth = targetWidth.map { Self.clamp($0, Self.widthRange) }
         copy.dpi = Self.clamp(dpi, Self.dpiRange)
-        copy.quality = quality.isFinite ? min(Self.qualityRange.upperBound, max(Self.qualityRange.lowerBound, quality)) : 0.9
+        copy.quality = quality.isFinite ? min(Self.qualityRange.upperBound, max(Self.qualityRange.lowerBound, quality)) : 1.0
         return copy
     }
 

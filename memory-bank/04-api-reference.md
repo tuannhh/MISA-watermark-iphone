@@ -19,7 +19,7 @@ Dự án **không có API mạng**. Tệp này ghi giao diện public của lõi
 - `watermarkRect(canvas:watermark:layout:) -> CGRect` (gốc toạ độ góc **dưới**-trái)
 
 ### Kiểu dữ liệu
-- `ExportOptions`: `targetWidth?` (200–12000), `allowUpscale`, `dpi` (72–1200), `format` (`.jpeg`/`.heic`), `quality` (0.5–1), `stripLocation`. Dùng `.default` và `validated()`.
+- `ExportOptions`: `targetWidth?` (200–12000), `allowUpscale`, `dpi` (72–1200), `format` (`.jpeg`/`.heic`), `quality` (0.5–1, mặc định 1.0 = 100%), `stripLocation`. Dùng `.default` và `validated()`.
 - `WatermarkLayout`: `position`, `opacity`, `marginPercent`, kèm `clampedOpacity`/`clampedMarginPercent`.
 - `WatermarkSpec`: `landscape`, `portrait?`, `layout`, kèm `image(forCanvas:)` (ảnh dọc dùng bản dọc nếu có).
 - `WatermarkImageLoader.load(data:)` (mỗi cạnh tối đa 10000 px), `pngData(_:)`.

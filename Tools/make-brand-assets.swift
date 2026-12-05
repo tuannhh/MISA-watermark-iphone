@@ -5,8 +5,8 @@
 //   Tools/misa-logo-source.png       bản nền sáng (dùng cho mọi nền màu nhẹ)
 //   Tools/misa-logo-source-dark.png  bản nền tối (chỉ dùng ở chế độ tối)
 // Đầu ra:
-//   MISAWatermark/Assets.xcassets/MISALogo.imageset/{misa-logo-light,misa-logo-dark}.png
-//   MISAWatermark/Assets.xcassets/AppIcon.appiconset/{AppIcon,AppIcon-dark}.png
+//   MISAWatermark/Assets.xcassets/MISALogoFull.imageset/{misa-logo-full-light,-dark}.png  (logo có khẩu hiệu, trên thanh điều hướng)
+//   MISAWatermark/Assets.xcassets/AppIcon.appiconset/{AppIcon,AppIcon-dark}.png  (icon app, cũng dùng logo đủ khẩu hiệu)
 import CoreGraphics
 import Foundation
 import ImageIO
@@ -48,32 +48,30 @@ func image(from buffer: [UInt8], width: Int, height: Int) -> CGImage {
     return ctx.makeImage()!
 }
 
-// MARK: - Logo chữ MISA (bỏ dòng khẩu hiệu nhỏ phía dưới vì không đọc được ở cỡ nhỏ)
+// MARK: - Logo đầy đủ có khẩu hiệu, cắt sát phần có nét
 
-/// Cắt phần chữ MISA ở trên cùng: từ mép trên tới hàng trống đầu tiên sau khối chữ.
-func wordmark(_ path: String) -> CGImage {
+/// Cắt bỏ viền trong suốt quanh logo để căn giữa và phóng tối đa trong icon.
+func trimmed(_ path: String) -> CGImage {
     let (buffer, w, h) = pixels(of: load(path))
-    var bottom = h
-    var seenInk = false
+    var minX = w, minY = h, maxX = 0, maxY = 0
     for y in 0..<h {
-        var ink = false
-        for x in stride(from: 0, to: w, by: 2) where buffer[(y * w + x) * 4 + 3] > 40 { ink = true; break }
-        if ink { seenInk = true } else if seenInk { bottom = y; break }
+        for x in 0..<w where buffer[(y * w + x) * 4 + 3] > 20 {
+            minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y)
+        }
     }
-    let pad = 8
-    let outW = w + pad * 2, outH = bottom + pad * 2
+    let outW = maxX - minX + 1, outH = maxY - minY + 1
     var out = [UInt8](repeating: 0, count: outW * outH * 4)
-    for y in 0..<bottom {
-        let from = y * w * 4
-        let to = ((y + pad) * outW + pad) * 4
-        out.replaceSubrange(to..<(to + w * 4), with: buffer[from..<(from + w * 4)])
+    for y in 0..<outH {
+        let from = ((y + minY) * w + minX) * 4
+        out.replaceSubrange((y * outW * 4)..<((y + 1) * outW * 4), with: buffer[from..<(from + outW * 4)])
     }
     return image(from: out, width: outW, height: outH)
 }
 
-// Logo chính thức của MISA: bản nền sáng (chữ đen, S đỏ) và bản nền tối (toàn bộ chữ trắng).
-let logoLight = wordmark("Tools/misa-logo-source.png")
-let logoDark = wordmark("Tools/misa-logo-source-dark.png")
+// Logo chính thức của MISA có khẩu hiệu "TIN CẬY - TIỆN ÍCH - TẬN TÌNH".
+// Bản nền sáng: chữ đen, S đỏ (mọi nền màu nhẹ). Bản nền tối: toàn bộ chữ trắng (chỉ chế độ tối).
+let logoLight = trimmed("Tools/misa-logo-source.png")
+let logoDark = trimmed("Tools/misa-logo-source-dark.png")
 
 /// Thu nhỏ logo cho app (đủ nét ở @3x, file nhẹ).
 func resized(_ image: CGImage, width: Int) -> CGImage {
@@ -84,8 +82,9 @@ func resized(_ image: CGImage, width: Int) -> CGImage {
     ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
     return ctx.makeImage()!
 }
-write(resized(logoLight, width: 900), "\(assets)/MISALogo.imageset/misa-logo-light.png")
-write(resized(logoDark, width: 900), "\(assets)/MISALogo.imageset/misa-logo-dark.png")
+// Logo đầy đủ có khẩu hiệu "TIN CẬY - TIỆN ÍCH - TẬN TÌNH", đặt giữa thanh điều hướng.
+write(resized(logoLight, width: 1200), "\(assets)/MISALogoFull.imageset/misa-logo-full-light.png")
+write(resized(logoDark, width: 1200), "\(assets)/MISALogoFull.imageset/misa-logo-full-dark.png")
 
 // MARK: - Icon app 1024×1024 (không alpha, theo yêu cầu App Store)
 
@@ -120,8 +119,8 @@ func makeIcon(logo: CGImage, darkMode: Bool) -> CGImage {
     ctx.fill(CGRect(x: 0, y: bandHeight - s * 0.008, width: s, height: s * 0.008))
     ctx.restoreGState()
 
-    // Logo MISA ở giữa phần còn lại.
-    let logoWidth = s * 0.74
+    // Logo MISA đủ khẩu hiệu ở giữa phần còn lại, rộng 80% để khẩu hiệu còn đọc được ở cỡ nhỏ.
+    let logoWidth = s * 0.80
     let logoHeight = logoWidth * CGFloat(logo.height) / CGFloat(logo.width)
     let centerY = bandHeight + (s - bandHeight) / 2 - s * 0.01
     let rect = CGRect(x: (s - logoWidth) / 2, y: centerY - logoHeight / 2, width: logoWidth, height: logoHeight)
