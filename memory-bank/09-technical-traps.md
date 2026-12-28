@@ -1,63 +1,43 @@
 # 09 — Bẫy kỹ thuật
 
-Mỗi mục gồm: **Triệu chứng → Nguyên nhân gốc rễ → Cách xử lý/tránh → Bài học**.
+Mỗi mục gồm: **Triệu chứng → Nguyên nhân → Cách xử lý → Bài học**.
 
----
+## 1. HEIC xuất ra ảnh đen
 
-## 1. Ảnh chụp dọc bị xoay ngang, watermark nằm sai cạnh
+**Triệu chứng:** File HEIC ghi bằng `HeifWriter` trên máy ảo đen toàn bộ, không báo lỗi. **Nguyên nhân:** phụ thuộc bộ mã hoá phần cứng của từng máy. **Xử lý:** bỏ HEIC, chỉ xuất JPEG. **Bài học:** không giao cho người dùng định dạng có thể hỏng mà app không phát hiện được.
 
-**Triệu chứng:** Ảnh iPhone chụp dọc khi xuất bị nằm ngang, hoặc watermark dán vào cạnh trái thay vì cạnh đáy.
+## 2. Rời app là loạt xuất đứng im
 
-**Nguyên nhân gốc rễ:** Camera lưu pixel theo chiều cảm biến (ngang) rồi ghi thêm EXIF `Orientation = 6`. Nếu vẽ thẳng `CGImage` gốc, ảnh bị lệch chiều.
+**Triệu chứng:** xuất 21 ảnh, bấm Home, dừng ở ảnh 10. **Nguyên nhân:** Android đóng băng app nền sau vài giây. **Xử lý:** `ExportService` + `BatchExporter` sống theo tiến trình + nhật ký để báo nếu vẫn bị đóng. Thử lại: đủ 21/21. **Bài học:** việc lâu hơn vài giây phải có foreground service.
 
-**Cách xử lý/tránh:** Luôn giải mã bằng `CGImageSourceCreateThumbnailAtIndex` với `kCGImageSourceCreateThumbnailWithTransform = true` (`WatermarkRenderer.decodeOriented`). Kích thước dùng `orientedSize`, đổi chỗ ngang/dọc khi orientation 5–8. Ảnh xuất ghi `Orientation = 1`. Test liên quan: `RendererTests.exifRotation`.
+## 3. Ảnh rất lớn làm hệ thống đóng app
 
-**Bài học:** Không bao giờ đọc ảnh bằng `CGImageSourceCreateImageAtIndex` rồi vẽ thẳng khi cần đúng hướng hiển thị.
+**Triệu chứng:** ảnh 200 MP nguyên cỡ chiếm khoảng 1,5 GB. **Nguyên nhân:** khoảng 4 byte/pixel cho ảnh và 3 byte/pixel lúc nén JPEG. Khi cạn bộ nhớ hệ thống, app bị đóng mà không có lỗi để bắt. **Xử lý:** so với bộ nhớ trống trước khi giải mã, thiếu thì báo chọn chiều ngang nhỏ hơn. File JPEG được sửa siêu dữ liệu theo luồng, không đọc cả file. **Bài học:** `catch OutOfMemoryError` không đủ.
 
-## 2. Mất DPI/EXIF khi lưu vào app Ảnh
+## 4. Mất ảnh watermark vừa chọn khi xoay máy hoặc đổi chế độ tối
 
-**Triệu chứng:** File xuất có 300 DPI, nhưng sau khi lưu vào Ảnh rồi xuất lại thì chỉ còn 72 DPI.
+**Nguyên nhân:** Activity bị tạo lại. **Xử lý:** khai báo `configChanges`, gọi lại `enableEdgeToEdge()` trong `onConfigurationChanged`.
 
-**Nguyên nhân gốc rễ:** Nếu lưu bằng `UIImage` (ví dụ `UIImageWriteToSavedPhotosAlbum`), iOS mã hoá lại ảnh và bỏ siêu dữ liệu.
+## 5. Chữ không đổi theo ngôn ngữ ở vài chỗ
 
-**Cách xử lý/tránh:** Lưu **nguyên file** bằng `PHAssetCreationRequest.addResource(with: .photo, fileURL:)` (`PhotoSaver.save`). Đã kiểm chứng trên Simulator ngày 2026-12-05: file trong DCIM giữ đúng kích thước và DPI của file xuất.
+**Nguyên nhân:** vì Activity không tạo lại khi đổi ngôn ngữ, chữ lấy một lần từ `LocalContext` sẽ cũ. **Xử lý:** dùng `stringResource`/`LocalResources.current`.
 
-**Bài học:** Muốn giữ siêu dữ liệu thì truyền file, không truyền ảnh đã giải mã.
+## 6. Watermark kém nét trên ảnh lớn
 
-## 3. Ảnh trên iCloud và chế độ offline
+**Nguyên nhân:** file watermark mặc định chỉ rộng 2000 px, phóng 2 lần trên ảnh 12 MP. **Xử lý:** app có ghi chú. **Cần chủ dự án cấp file rộng từ 4096 px (tốt nhất 8192 px)** để thay `app/src/main/assets/misa-agentic-ai.png`.
 
-**Triệu chứng:** Có ảnh trong lưới báo "Không đọc được" khi máy không có mạng.
+## 7. AGP đòi compileSdk 37.1
 
-**Nguyên nhân gốc rễ:** Với "Tối ưu dung lượng iPhone", ảnh gốc chỉ nằm trên iCloud. `loadTransferable` phải tải ảnh về.
+**Xử lý:** `compileSdk { version = release(37) { minorApiLevel = 1 } }`.
 
-**Cách xử lý/tránh:** Chưa xử lý riêng. Đây là giới hạn của hệ điều hành. Nếu người dùng phản ánh, có thể thêm dòng gợi ý: "Ảnh nằm trên iCloud, hãy kết nối mạng hoặc tải ảnh gốc về máy trước".
+## 8. Xuất xong ảnh lớn mà bộ nhớ không giảm
 
-**Bài học:** "Offline 100%" chỉ đúng với ảnh đã có bản gốc trên máy.
+**Triệu chứng:** sau ảnh 200 MP app vẫn chiếm khoảng 965 MB dù đã `recycle()`. **Nguyên nhân:** `Canvas` còn giữ tham chiếu tới vùng pixel cho tới khi GC chạy. **Xử lý:** `canvas.setBitmap(null)` ở cuối `compose`, `WatermarkSpec.recycle()` khi loạt xong. **Bài học:** đo RssAnon bằng `/proc/<pid>/status`, không dùng `dumpsys meminfo` vì nó tự kích hoạt GC và che mất lỗi.
 
-## 4. Bộ nhớ khi xuất ảnh rất lớn
+## 9. Vuốt app khỏi Đa nhiệm lúc đang xuất thì các ảnh còn lại hỏng
 
-**Triệu chứng (dự phòng):** App bị hệ thống đóng khi xuất nhiều ảnh 48 MP.
+**Nguyên nhân:** quyền đọc ảnh từ hộp chọn gắn với màn hình, mất khi task bị gỡ. **Xử lý:** `takePersistableUriPermission` khi bắt đầu xuất, trả lại khi xong. Thử lại: đủ 9/9.
 
-**Nguyên nhân gốc rễ:** Một ảnh 48 MP chiếm khoảng 190 MB khi giải mã, và canvas thêm khoảng 190 MB nữa.
+## 10. Thông báo đổi sang tiếng Anh khi app đang chạy nền
 
-**Cách xử lý/tránh:** Xử lý **tuần tự**, bọc `autoreleasepool`, không giữ `Data` của cả loạt ảnh, lưới xem trước chỉ cache ảnh 360 px, chặn ảnh trên 200 MP. **Chưa đo trên iPhone thật**, cần đo khi có máy thử.
-
-**Bài học:** Không chạy song song nhiều ảnh lớn để "cho nhanh".
-
-## 5. Định dạng số theo locale trong SwiftUI `Text`
-
-**Triệu chứng:** "2048 px" hiển thị thành "2.048 px".
-
-**Nguyên nhân gốc rễ:** `Text("\(int)")` là `LocalizedStringKey`, số được định dạng theo locale tiếng Việt.
-
-**Cách xử lý/tránh:** Dùng `Text(verbatim:)` cho số kỹ thuật (px, DPI, %). Dùng `.number.grouping(.never)` cho `TextField`.
-
-**Bài học:** Số kỹ thuật không nên có dấu phân cách hàng nghìn.
-
-## 6. `xcodebuild -destination 'name=iPhone 16 Pro'` không tìm thấy máy
-
-**Triệu chứng:** `Unable to find a device matching the provided destination specifier`.
-
-**Nguyên nhân gốc rễ:** Có nhiều runtime iOS (18.0 và 27.2), nên tên máy không khớp duy nhất.
-
-**Cách xử lý/tránh:** Build bằng `-destination 'generic/platform=iOS Simulator'` rồi cài app bằng `simctl`/công cụ Simulator, hoặc chỉ định `id=<UDID>`.
+**Triệu chứng:** app đặt tiếng Việt, máy đặt tiếng Anh; gỡ task thì thông báo tiến độ thành tiếng Anh. **Nguyên nhân:** không còn màn hình nào thì tiến trình quay về ngôn ngữ của máy. **Xử lý:** `Context.inAppLanguage()` lấy ngôn ngữ riêng của app từ `LocaleManager`.

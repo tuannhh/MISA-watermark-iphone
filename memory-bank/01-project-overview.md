@@ -2,37 +2,36 @@
 
 ## Bài toán
 
-Đội PR của MISA chụp hoặc nhận ảnh sự kiện xong phải chèn watermark (băng nhận diện của chiến dịch) trước khi phát hành. Trước đây cách làm là đẩy ảnh lên **Canva** rồi chèn **từng tấm một**. Cách này có ba vấn đề:
-
-- Canva không tối ưu giao diện cho điện thoại.
-- Phải làm online.
-- Thao tác thủ công từng ảnh nên dễ lỗi: lệch vị trí, sai kích thước, sót ảnh.
+Đội PR của MISA phải chèn watermark (băng nhận diện chiến dịch) vào ảnh sự kiện trước khi phát hành. Cách cũ là đẩy lên Canva và làm từng tấm: khó dùng trên điện thoại, phải online, dễ lệch hoặc sót ảnh.
 
 ## Giải pháp
 
-**MISA Watermark** là app iPhone native chạy **hoàn toàn offline**:
+**MISA Watermark** là app native chạy **hoàn toàn offline**: lưu mẫu watermark trên máy, chọn tối đa 100 ảnh, watermark tự co giãn bằng đúng chiều ngang từng ảnh, tuỳ chọn resize và DPI, lưu vào thư viện hoặc chia sẻ.
 
-1. Thiết lập và lưu nhiều **mẫu watermark** trên máy, chọn một mẫu đang dùng.
-2. Chọn **1 hoặc nhiều ảnh** (tối đa 100 ảnh mỗi lượt) từ app Ảnh.
-3. Khi xuất, watermark **tự co giãn bằng đúng chiều ngang của từng ảnh**, bất kể ảnh to nhỏ hay ngang dọc.
-4. Tuỳ chọn **resize** về chiều ngang mong muốn và ghi **DPI** mong muốn vào file.
-5. Ảnh xuất được lưu vào app Ảnh và/hoặc chia sẻ hoặc lưu vào app Tệp. Phân phối tiếp qua đâu là việc của người dùng.
+## Hai bản, hai nhánh (chủ dự án chốt 2026-12-28)
+
+| Nhánh | Bản | Công nghệ |
+|---|---|---|
+| `main` | iPhone, iPad | Swift, SwiftUI |
+| `android` (nhánh này) | Điện thoại, máy tính bảng Android 10 trở lên | Kotlin, Jetpack Compose |
+
+Hai nhánh không gộp vào nhau. Quy tắc nghiệp vụ phải giống nhau; khi đổi quy tắc ở một bản thì xem lại bản kia.
+
+## Khác biệt có chủ đích so với bản iOS
+
+- Chỉ xuất **JPEG** (lý do ở `09`, mục 1).
+- GPS **luôn** bị xoá, không có công tắc (hộp chọn ảnh Android vốn đã che GPS).
+- Ảnh lưu vào **album riêng** "MISA Watermark", không cần xin quyền.
+- Xuất **chạy tiếp khi rời app** nhờ foreground service. iOS không cho phép việc này nên app iOS nhắc người dùng ở lại.
 
 ## Người dùng
 
-Nhân viên PR/truyền thông MISA, chủ yếu là người không có nền tảng kỹ thuật. Họ dùng iPhone. Giao diện tiếng Việt, theo phong cách native iOS.
-
-## Phạm vi đã chốt (theo yêu cầu chủ dự án, 2026-12-05)
-
-- Tên app: **MISA Watermark**.
-- Chạy 100% offline trên iPhone, không có máy chủ, không thu thập dữ liệu.
-- Tài khoản Apple Developer là **tài khoản tổ chức MISA**. Email của tài khoản developer khác email công việc nhưng không ảnh hưởng.
-- Watermark mặc định là băng "MISA – Tập đoàn MISA tiên phong xây dựng Agentic AI", PNG 2000×300 nền trong suốt. File nằm ở `MISAWatermark/Resources/misa-agentic-ai.png`.
+Nhân viên PR/truyền thông MISA, đa số không có nền tảng kỹ thuật. Giao diện tiếng Việt và tiếng Anh.
 
 ## Môi trường
 
 | Môi trường | Mô tả |
 |---|---|
-| Phát triển | Mac có Xcode 27.2, iOS Simulator (iPhone 17, iOS 27.2). Lõi xử lý ảnh còn chạy được trên macOS qua `swift test` / `wmcli` |
-| Thử nghiệm nội bộ | Dự kiến qua TestFlight (chưa thực hiện) |
-| Sản xuất | Dự kiến App Store (công khai hoặc unlisted) hoặc Custom App qua tài khoản MISA (chưa quyết) |
+| Phát triển | Mac, Android SDK, máy ảo `misa_phone` (Android 14) |
+| Thử nội bộ | Cài thẳng file APK (ký khoá debug) |
+| Sản xuất | Dự kiến Google Play bằng tài khoản tổ chức MISA (chưa thực hiện) |

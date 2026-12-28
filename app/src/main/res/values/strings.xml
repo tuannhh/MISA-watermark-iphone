@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">MISA Watermark</string>
+    <string name="error_not_saved">Đã xuất nhưng chưa lưu được vào thư viện ảnh.</string>
+    <string name="error_unknown">Có lỗi không xác định.</string>
+    <string name="error_template_missing">Không tìm thấy mẫu watermark.</string>
+    <string name="error_image_missing">Thiếu file ảnh watermark (%1$s).</string>
+    <string name="error_file_name">Tên file watermark không hợp lệ.</string>
+    <string name="error_built_in">Không thể xoá hoặc thay ảnh của mẫu có sẵn.</string>
+    <string name="error_name_empty">Vui lòng nhập tên mẫu.</string>
+    <string name="channel_export">Tiến độ xuất ảnh</string>
+    <string name="notification_progress">Đang xuất ảnh %1$d/%2$d</string>
+    <string name="stop">Dừng</string>
+    <string name="exported_count">Đã xuất %1$d/%2$d ảnh</string>
+    <string name="notification_done">Chạm để xem kết quả hoặc chia sẻ.</string>
+    <plurals name="notification_failures">
+        <item quantity="other">Có %1$d lỗi. Chạm để xem.</item>
+    </plurals>
+    <string name="interrupted">Lần xuất trước bị ngắt ở ảnh %1$d/%2$d. %3$d ảnh đã nằm trong album “MISA Watermark”.</string>
+    <string name="photos_dropped">Mỗi lần tối đa %1$d ảnh. Đã bỏ qua %2$d ảnh.</string>
+    <string name="error_storage">Không ghi được vào bộ nhớ máy. Hãy kiểm tra dung lượng trống.</string>
+    <string name="back">Quay lại</string>
+    <string name="logo_description">MISA – Tin cậy, Tiện ích, Tận tình</string>
+    <string name="pick_from_gallery">Chọn từ thư viện ảnh</string>
+    <string name="pick_from_files">Chọn từ Tệp</string>
+    <string name="preview_remove">Bỏ ảnh này</string>
+    <string name="preview_description">Ảnh %1$d đã gắn watermark</string>
+    <string name="preview_size">Ảnh xuất: %1$d × %2$d px · %3$d DPI</string>
+    <string name="preview_enlarged">Watermark bị phóng to %1$.1f lần nên kém nét hơn ảnh</string>
+    <string name="settings_title">Thiết lập xuất</string>
+    <string name="width">Chiều ngang</string>
+    <string name="width_original">Giữ nguyên</string>
+    <string name="upscale">Phóng to ảnh nhỏ hơn</string>
+    <string name="width_hint">Watermark luôn tự co giãn bằng đúng chiều ngang của ảnh xuất, chiều cao ảnh giữ nguyên tỉ lệ. Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên, trừ khi bật phóng to (phóng to làm ảnh kém nét).</string>
+    <string name="dpi">Độ phân giải in (DPI)</string>
+    <string name="dpi_hint">DPI chỉ là thông tin ghi kèm file, dùng khi in ấn. Nó không làm ảnh nét hơn; độ nét do số pixel chiều ngang quyết định. Lưu ý: Zalo, Facebook thường xoá thông tin này khi gửi.</string>
+    <string name="quality">Chất lượng ảnh</string>
+    <string name="quality_hint" formatted="false">100% cho ảnh nét nhất nhưng file nặng. Muốn gửi nhanh qua mạng, chọn khoảng 90%.</string>
+    <string name="auto_save">Tự lưu vào thư viện ảnh</string>
+    <string name="auto_save_hint">Ảnh được lưu vào album “MISA Watermark”. Vị trí GPS luôn được xoá khỏi ảnh xuất.</string>
+    <string name="custom">Tuỳ chỉnh</string>
+    <string name="number_allowed">Cho phép %1$d–%2$d</string>
+    <string name="number_invalid">Nhập số từ %1$d đến %2$d. Đang dùng %3$d.</string>
+    <string name="exporting">Đang xuất ảnh</string>
+    <string name="result">Kết quả</string>
+    <string name="stopping">Đang dừng…</string>
+    <plurals name="share_count">
+        <item quantity="other">Chia sẻ %1$d ảnh</item>
+    </plurals>
+    <string name="done_new_batch">Xong, chọn loạt ảnh mới</string>
+    <string name="stop_confirm">Dừng xuất</string>
+    <string name="stop_continue">Tiếp tục</string>
+    <string name="stop_title">Dừng xuất ảnh?</string>
+    <string name="stop_message">Các ảnh đã xong vẫn được giữ lại.</string>
+    <string name="leave_close">Vẫn đóng</string>
+    <string name="leave_stay">Ở lại</string>
+    <plurals name="leave_title">
+        <item quantity="other">Có %1$d ảnh chưa được lưu</item>
+    </plurals>
+    <string name="leave_message">Nếu đóng bây giờ, các ảnh này sẽ mất và phải xuất lại.</string>
+    <string name="progress_description">Đã xử lý %1$d trên %2$d ảnh</string>
+    <string name="progress_unit">ảnh</string>
+    <string name="stopping_hint">Đang hoàn tất ảnh hiện tại rồi dừng.</string>
+    <string name="background_hint">Bạn có thể chuyển sang app khác, ảnh vẫn tiếp tục được xuất.</string>
+    <string name="no_viewer">Máy không có app xem ảnh nào.</string>
+    <string name="output_open_description">Mở ảnh đã xuất %1$d</string>
+    <string name="total_size">Tổng dung lượng %1$s</string>
+    <string name="cancelled_hint">Bạn đã dừng giữa chừng.</string>
+    <plurals name="saved_count">
+        <item quantity="other">Đã lưu %1$d ảnh vào album “MISA Watermark” trong thư viện ảnh.</item>
+    </plurals>
+    <plurals name="unsaved_count">
+        <item quantity="other">Có %1$d ảnh CHƯA nằm trong thư viện ảnh.</item>
+    </plurals>
+    <string name="save_remaining">Lưu vào thư viện ảnh</string>
+    <plurals name="failure_count">
+        <item quantity="other">Có %1$d lỗi</item>
+    </plurals>
+    <string name="failure_line">Ảnh %1$d: %2$s</string>
+    <plurals name="keep_unfinished">
+        <item quantity="other">Giữ lại %1$d ảnh chưa xuất để làm tiếp</item>
+    </plurals>
+    <string name="share_clip_label">Ảnh</string>
+    <string name="share_failed">Không mở được bảng chia sẻ. Ảnh đã lưu vẫn nằm trong thư viện ảnh.</string>
+    <string name="marked_skip">Bỏ các ảnh này</string>
+    <string name="marked_add">Vẫn thêm</string>
+    <plurals name="marked_title">
+        <item quantity="other">%1$d ảnh đã có watermark</item>
+    </plurals>
+    <string name="marked_message">Các ảnh này do app xuất ra trước đó. Thêm vào sẽ bị chèn watermark lần thứ hai.</string>
+    <string name="duplicate_export">Vẫn xuất</string>
+    <string name="cancel">Huỷ</string>
+    <string name="duplicate_title">Tạo thêm bản trùng?</string>
+    <plurals name="duplicate_message">
+        <item quantity="other">%1$d ảnh trong loạt này vừa được lưu vào album “MISA Watermark”. Xuất lại sẽ có hai bản.</item>
+    </plurals>
+    <string name="compose_title">Chèn watermark</string>
+    <string name="offline_note">Ảnh được xử lý ngay trên máy, không cần mạng.</string>
+    <string name="step_watermark">Chọn watermark</string>
+    <string name="step_photos">Chọn ảnh</string>
+    <string name="photos_limit">Tối đa %1$d ảnh mỗi lần</string>
+    <plurals name="photos_selected">
+        <item quantity="other">Đã chọn %1$d ảnh</item>
+    </plurals>
+    <string name="photos_clear">Bỏ hết</string>
+    <string name="photos_hint">Chạm vào ảnh để xem lớn, chạm dấu ✕ để bỏ ảnh.</string>
+    <string name="export">Xuất ảnh</string>
+    <plurals name="export_count">
+        <item quantity="other">Xuất %1$d ảnh</item>
+    </plurals>
+    <string name="add_template">Thêm mẫu</string>
+    <string name="photos_empty_title">Chạm để chọn ảnh</string>
+    <string name="photos_empty_hint">Chọn được nhiều ảnh cùng lúc từ thư viện ảnh</string>
+    <string name="photos_add">Thêm ảnh</string>
+    <string name="photo_open_description">Ảnh %1$d, chạm để xem lớn</string>
+    <string name="photo_unreadable">Không đọc được</string>
+    <string name="photo_remove">Bỏ ảnh</string>
+    <string name="photo_remove_description">Bỏ ảnh %1$d</string>
+    <string name="settings_row">Kích thước, DPI, chất lượng</string>
+    <string name="library_title">Mẫu watermark</string>
+    <string name="library_hint">Chạm vào mẫu để xem, sửa hoặc xoá. Ảnh watermark nên là PNG nền trong suốt.</string>
+    <string name="built_in">Có sẵn</string>
+    <string name="in_use">Đang dùng</string>
+    <string name="new_template">Thêm mẫu watermark</string>
+    <string name="saving">Đang lưu…</string>
+    <string name="save_template">Lưu mẫu</string>
+    <string name="template_name">Tên mẫu</string>
+    <string name="template_name_example">Ví dụ: Hội nghị khách hàng 2027</string>
+    <string name="image_required">Ảnh watermark (bắt buộc)</string>
+    <string name="image_pick">Chọn ảnh watermark</string>
+    <string name="image_pick_other">Chọn ảnh khác</string>
+    <string name="image_hint">Nên dùng PNG nền trong suốt, thiết kế dạng băng ngang, rộng từ %1$d px (ví dụ 4000×600 px).</string>
+    <string name="portrait_title">Bản cho ảnh dọc (tuỳ chọn)</string>
+    <string name="portrait_add">Thêm bản cho ảnh dọc</string>
+    <string name="portrait_remove">Bỏ bản ảnh dọc</string>
+    <string name="preview">Xem trước</string>
+    <string name="template_missing">Không tìm thấy mẫu này.</string>
+    <string name="using_template">Đang dùng mẫu này</string>
+    <string name="use_template">Dùng mẫu này</string>
+    <string name="image_main">Ảnh watermark chính</string>
+    <string name="built_in_hint">Mẫu có sẵn đi kèm app nên không thay ảnh hoặc xoá được.</string>
+    <string name="image_replace">Thay ảnh watermark</string>
+    <string name="portrait_replace">Thay bản ảnh dọc</string>
+    <string name="portrait_hint">Trên ảnh dọc, cùng một watermark phủ ngang sẽ trông nhỏ hơn. Thêm bản thiết kế riêng để app tự chọn theo hướng ảnh.</string>
+    <string name="delete_template">Xoá mẫu này</string>
+    <string name="delete_confirm">Xoá mẫu</string>
+    <string name="delete_title">Xoá mẫu “%1$s”?</string>
+    <string name="delete_message">Ảnh watermark của mẫu này sẽ bị xoá khỏi app. Không hoàn tác được.</string>
+    <string name="low_resolution">Ảnh này rộng %1$d px. Trên ảnh xuất rộng hơn mức đó, watermark sẽ kém nét hơn ảnh.</string>
+    <string name="position">Vị trí</string>
+    <string name="opacity">Độ đậm %1$d%%</string>
+    <string name="margin">Lề %1$d%% chiều ngang</string>
+    <string name="margin_hint" formatted="false">Lề 0% = watermark phủ sát mép ảnh (khuyến nghị với băng watermark).</string>
+    <string name="preview_landscape">Xem trước trên ảnh ngang</string>
+    <string name="preview_portrait">Xem trước trên ảnh dọc</string>
+    <string name="close">Đóng</string>
+    <string name="notice">Thông báo</string>
+    <string name="error_low_storage">Máy sắp hết dung lượng trống nên đã dừng ở ảnh %1$d. Hãy giải phóng bộ nhớ rồi xuất lại.</string>
+    <string name="summary_width">Ngang %1$d px</string>
+    <string name="summary_original">Giữ nguyên kích thước</string>
+    <string name="summary_opacity">đậm %1$d%%</string>
+    <string name="summary_margin">lề %1$d%%</string>
+    <string name="summary_portrait">có bản ảnh dọc</string>
+    <string name="library_reset">Danh sách mẫu watermark bị lỗi nên đã được đặt lại. File cũ được giữ lại để khôi phục.</string>
+    <string name="position_bottom">Dưới</string>
+    <string name="position_top">Trên</string>
+    <string name="summary_bottom">Đặt ở dưới</string>
+    <string name="summary_top">Đặt ở trên</string>
+    <string name="language">Ngôn ngữ</string>
+    <string name="language_name">Tiếng Việt</string>
+    <string name="language_hint">App dùng ngôn ngữ và cỡ chữ của máy. Chạm để đổi ngôn ngữ riêng cho app này.</string>
+    <string name="language_hint_device">App dùng ngôn ngữ và cỡ chữ của máy. Chạm để mở cài đặt ngôn ngữ của máy.</string>
+    <string name="error_unreadable">Không đọc được file ảnh (file hỏng, không phải ảnh, hoặc ảnh trên đám mây khi không có mạng).</string>
+    <string name="error_memory">Không đủ bộ nhớ để xử lý ảnh này.</string>
+    <string name="error_memory_size">Ảnh %1$d MP quá lớn để xuất nguyên cỡ trên máy này. Hãy chọn chiều ngang 4000 px trong Thiết lập xuất.</string>
+    <string name="error_encode">Không ghi được ảnh đầu ra.</string>
+    <string name="error_source_size">Ảnh quá lớn (%1$d MP). Giới hạn %2$d MP.</string>
+    <string name="error_watermark_size">Ảnh watermark quá lớn. Mỗi cạnh tối đa %1$d px.</string>
+</resources>

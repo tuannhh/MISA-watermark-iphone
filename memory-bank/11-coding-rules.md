@@ -1,13 +1,15 @@
 # 11 — Quy tắc riêng khi code dự án này
 
-Áp dụng **cùng với** 6 nguyên tắc nền tảng của `misa-backend-standard`: Bảo mật > Chịu lỗi > Hiệu năng > Tiện lợi; sửa đúng gốc rễ với phạm vi nhỏ nhất; không suy diễn; luôn backtest; bảo mật mặc định; module hoá.
+Áp dụng cùng 6 nguyên tắc nền tảng của `misa-backend-standard`.
 
-1. **Mọi logic xử lý ảnh nằm trong `WatermarkCore`.** Tầng App không vẽ hay tính toán ảnh. Mọi thay đổi ở lõi phải có hoặc phải cập nhật test trong `Packages/WatermarkCore/Tests`, và chạy `swift test` toàn bộ trước khi báo xong.
-2. **Chỉ một hàm vẽ watermark**: `WatermarkRenderer.compose`. Xem trước và xuất thật bắt buộc dùng chung hàm này, không viết đường vẽ thứ hai.
-3. **Offline tuyệt đối**: không thêm mã gọi mạng, analytics hay thư viện bên thứ ba khi chưa có chủ dự án đồng ý.
-4. **Quyền tối thiểu**: giữ `PhotosPicker` (không quyền đọc) và quyền add-only. Muốn thêm quyền mới (ví dụ để tạo album) phải hỏi chủ dự án trước, vì đó là đánh đổi quyền riêng tư.
-5. **Không tin dữ liệu đầu vào**: giá trị thiết lập luôn qua `validated()`/`clamped*`. File ảnh luôn qua `makeSource`/`orientedSize` (có giới hạn kích thước). Tên file kho luôn qua `storedURL`.
-6. **Xuất hàng loạt phải tuần tự** và một ảnh lỗi không được dừng cả loạt.
-7. **Giao diện**: native iOS, tiếng Việt. Số kỹ thuật dùng `Text(verbatim:)`. API chỉ có trên iOS bọc `#if os(iOS)` qua modifier trong `Brand.swift`.
-8. **Sau khi sửa giao diện**: build lại bằng `xcodebuild`, chạy trên Simulator và chụp màn hình kiểm tra trước khi báo xong.
-9. **Mỗi thay đổi** phải cập nhật tệp memory-bank liên quan và thêm mục vào `10-development-history.md`.
+1. **Mọi logic xử lý ảnh nằm trong `:core`**, có kiểm thử. Sửa lõi thì chạy cả kiểm thử JVM và kiểm thử trên máy.
+2. **Chỉ một hàm vẽ watermark**: `WatermarkRenderer.compose`.
+3. **Offline tuyệt đối**: không thêm quyền INTERNET, analytics, thư viện bên thứ ba khi chưa có chủ dự án đồng ý.
+4. **Quyền tối thiểu**: không xin quyền đọc thư viện ảnh.
+5. **Không tin dữ liệu đầu vào**: thiết lập qua `validated()`/`clamped*`, tên file qua `storedFile`.
+6. **Xuất tuần tự**, một ảnh lỗi không dừng cả loạt. Việc xuất phải sống được khi người dùng rời app.
+7. **Không viết câu chữ trong code Kotlin.** Thêm vào cả `values` (tiếng Việt) và `values-en` (tiếng Anh). Lõi không chứa câu chữ.
+8. **Cỡ chữ dùng `sp`**, không khoá chiều cao phần tử chứa chữ.
+9. **Sau khi sửa giao diện**: chạy trên máy ảo, chụp màn hình cả hai ngôn ngữ và cỡ chữ lớn.
+10. **Đổi quy tắc nghiệp vụ** thì xem lại bản iOS ở nhánh `main` để hai bản giống nhau.
+11. **Mỗi thay đổi** phải cập nhật memory-bank và thêm mục vào `10-development-history.md`.

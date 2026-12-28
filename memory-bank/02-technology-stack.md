@@ -1,55 +1,40 @@
 # 02 — Công nghệ & kiến trúc
 
-## Công nghệ
-
 | Thành phần | Lựa chọn | Lý do |
 |---|---|---|
-| Ngôn ngữ | Swift (chế độ ngôn ngữ Swift 5) | Native iOS. Chưa bật Swift 6 strict concurrency để giảm rủi ro khi viết lần đầu |
-| Giao diện | SwiftUI, iOS 17+ (`@Observable`, `NavigationStack`, `PhotosPicker`) | Native, ít code. iOS 17 phủ gần hết iPhone đang dùng |
-| Xử lý ảnh | CoreGraphics + ImageIO (không dùng thư viện ngoài) | Có sẵn, nhanh, giữ được EXIF/DPI/không gian màu. Chạy được cả trên macOS để kiểm thử |
-| Lưu ảnh | Photos framework, quyền **add-only** | Không cần quyền đọc thư viện |
-| Chọn ảnh | `PhotosPicker` (PHPicker), `preferredItemEncoding: .current` | Không cần xin quyền. Nhận file gốc (HEIC/JPEG) kèm siêu dữ liệu |
-| Kiểm thử | Swift Testing (`swift test`) trên macOS | Lõi không phụ thuộc UIKit |
-| Project | `.xcodeproj` dạng thư mục đồng bộ (objectVersion 77) + Swift package cục bộ | Thêm file Swift vào thư mục là tự vào target, không cần sửa project |
+| Ngôn ngữ | Kotlin 2.5, JVM 17 | Native Android |
+| Giao diện | Jetpack Compose + Material 3, Navigation Compose | Cách làm chuẩn hiện nay |
+| Xử lý ảnh | `ImageDecoder`, `Canvas`, `Bitmap.compress` của Android + `androidx.exifinterface` | Có sẵn, giữ không gian màu |
+| Đa ngôn ngữ | String resources của Android (`values`, `values-en`), `generateLocaleConfig` | Chuẩn của hệ điều hành |
+| Build | Gradle 9.9, AGP 9.5, compileSdk 37.1, targetSdk 36, **minSdk 29** | Từ Android 10 lưu ảnh không cần xin quyền |
+| Kiểm thử | JUnit (toán học), instrumented test (xử lý ảnh thật trên máy) | Bitmap chỉ có trên máy Android |
+
+Không có thư viện bên thứ ba ngoài AndroidX và Kotlin.
 
 ## Kiến trúc
 
 ```
-┌──────────────────── App iOS (MISAWatermark/) ─────────────────────┐
-│ Views (SwiftUI) ──► Services (@Observable, @MainActor)             │
-│   ComposeView          WatermarkLibrary   (mẫu + file PNG)         │
-│   ExportSettingsView   ExportSettingsStore (UserDefaults)          │
-│   WatermarkLibraryView PhotoSession       (ảnh chọn + xem trước)   │
-│   WatermarkEditorView  BatchExporter      (xuất tuần tự)           │
-│   AddWatermarkView     PhotoSaver         (Photos add-only)        │
-└──────────────┬────────────────────────────────────────────────────┘
-               │ import WatermarkCore
-┌──────────────▼──── Packages/WatermarkCore (Swift package) ────────┐
-│ WatermarkRenderer  giải mã/xoay EXIF → resize → compose → encode    │
-│ WatermarkGeometry  toán học thuần: kích thước xuất, khung watermark │
-│ ImageMetadata      EXIF/TIFF/IPTC/GPS/DPI cho file xuất            │
-│ WatermarkImageLoader  kiểm tra + chuẩn hoá ảnh watermark → PNG      │
-│ ExportOptions / WatermarkLayout / WatermarkSpec / RenderError       │
-│ wmcli (executable, chỉ dùng trên macOS để thử bằng ảnh thật)        │
-└────────────────────────────────────────────────────────────────────┘
+:app   ui/ (Compose) ──► AppViewModel ──► data/  WatermarkLibrary (mẫu + PNG)
+                                                 ExportSettingsStore (SharedPreferences)
+                                                 PhotoSession (ảnh chọn + xem trước)
+       WatermarkApp giữ BatchExporter ◄── ExportService (giữ app sống, thông báo tiến độ)
+          │
+:core  WatermarkRenderer  giải mã + xoay EXIF → resize → compose → JPEG
+       WatermarkGeometry  toán học thuần
+       ImageMetadata      EXIF cho file xuất, dấu nhận ra ảnh của app
+       JpegSegments       DPI (JFIF), IPTC, ghi file theo luồng
 ```
 
-Nguyên tắc: **mọi logic xử lý ảnh nằm trong WatermarkCore**. Tầng App chỉ điều phối và hiển thị. Nhờ vậy logic quan trọng nhất được kiểm thử tự động trên Mac mà không cần iPhone.
+- Mọi logic xử lý ảnh nằm trong `:core`.
+- `BatchExporter` sống theo **tiến trình** (`WatermarkApp`), không theo màn hình, để việc xuất không phụ thuộc ViewModel.
 
 ## Cấu trúc thư mục
 
 ```
-misa-watermark/
-├── MISAWatermark.xcodeproj/        project (đồng bộ thư mục MISAWatermark/)
-├── MISAWatermark/                  mã app iOS
-│   ├── App/                        điểm vào, RootView, Brand (màu + modifier dùng chung)
-│   ├── Models/                     WatermarkTemplate
-│   ├── Services/                   kho mẫu, thiết lập, phiên ảnh, xuất hàng loạt, lưu Ảnh
-│   ├── Views/                      các màn SwiftUI + Components dùng chung
-│   ├── Resources/                  misa-agentic-ai.png (watermark mặc định)
-│   └── Assets.xcassets/            AppIcon (sáng + tối), MISALogoFull (logo có khẩu hiệu, sáng + tối), AccentColor
-├── Packages/WatermarkCore/         lõi xử lý ảnh + test + wmcli
-├── Tools/make-brand-assets.swift   dựng logo MISA trong app + icon app 1024×1024
-├── Tools/misa-logo-source*.png     logo MISA chính thức (bản nền sáng, bản nền tối)
-└── memory-bank/                    tài liệu tri thức (thư mục này)
+core/src/main/kotlin/…/core/     lõi xử lý ảnh
+core/src/test, src/androidTest   kiểm thử
+app/src/main/kotlin/…/watermark/ app: ViewModel, service, data/, ui/
+app/src/main/assets/             misa-agentic-ai.png (watermark mặc định)
+app/src/main/res/                icon Tabler (nét 1.5), logo sáng/tối, bảng dịch
+Tools/make-launcher-icon.swift   dựng icon app từ logo MISA (chạy trên macOS)
 ```
