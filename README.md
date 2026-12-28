@@ -9,6 +9,10 @@ App Android chèn watermark hàng loạt cho ảnh sự kiện, chạy **hoàn t
 - Lưu vào album "MISA Watermark" hoặc chia sẻ.
 - Giao diện tiếng Việt và tiếng Anh, cỡ chữ theo máy.
 
+## Bộ cài thử
+
+Tải APK ở [GitHub Releases](https://github.com/tuannhh/MISA-watermark-iphone/releases/tag/android-v1.0-ban-thu). Bản này ký khoá debug, chỉ để thử. Việc kiểm tra và phát hành chính thức: [`memory-bank/12-release-handover.md`](memory-bank/12-release-handover.md).
+
 ## Bắt đầu
 
 Đọc [`memory-bank/`](memory-bank/README.md) trước, đặc biệt `11-coding-rules.md`. Cách cài công cụ, build và chạy thử ở `memory-bank/07-deployment-infrastructure.md`.

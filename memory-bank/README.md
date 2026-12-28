@@ -7,7 +7,7 @@ Khung tổ chức theo quy chuẩn `misa-backend-standard` (mục 20 — Memory-
 ## Cách sử dụng
 
 - **Trước khi code bất kỳ thay đổi nào:** đọc `11-coding-rules.md` trước. Đây là nguyên tắc bắt buộc.
-- **Lần đầu tiếp cận dự án:** đọc theo thứ tự từ `01` đến `11`.
+- **Lần đầu tiếp cận dự án:** đọc theo thứ tự từ `01` đến `12`.
 - **Tra cứu nhanh:** mở thẳng tệp của chủ đề cần tìm.
 - **Sau khi thay đổi code hoặc kiến trúc:** cập nhật tệp tương ứng và thêm một mục vào `10-development-history.md`.
 
@@ -26,6 +26,7 @@ Khung tổ chức theo quy chuẩn `misa-backend-standard` (mục 20 — Memory-
 | [09-technical-traps.md](09-technical-traps.md) | Bẫy kỹ thuật đã biết | Tránh lặp lại sai lầm |
 | [10-development-history.md](10-development-history.md) | Lịch sử phát triển và quyết định | Hiểu bối cảnh |
 | [11-coding-rules.md](11-coding-rules.md) | Quy tắc riêng khi code dự án này | **Trước khi code** |
+| [12-release-handover.md](12-release-handover.md) | Bàn giao cho bên mobile kiểm tra và phát hành | Trước khi phát hành |
 
 ## Ghi chú
 

@@ -20,11 +20,19 @@ Mã Android nằm ở worktree `/Users/tuanbui/misa-watermark-android` của cù
 
 ## Cài thử cho đồng nghiệp
 
-Gửi file APK, mở trên máy Android, cho phép "Cài ứng dụng không rõ nguồn gốc". Không có hạn 7 ngày như bản cài thử trên iPad.
+Tải APK ở [GitHub Releases](https://github.com/tuannhh/MISA-watermark-iphone/releases/tag/android-v1.0-ban-thu), mở trên máy Android, cho phép "Cài ứng dụng không rõ nguồn gốc". Không có hạn 7 ngày như bản cài thử trên iPad.
 
 **APK này ký bằng khoá debug của máy build**, chỉ để thử. Bản chính thức ký khoá khác nên người dùng phải gỡ bản thử rồi cài lại (mất các mẫu watermark tự thêm).
 
-## Trước khi lên Google Play (cần chủ dự án quyết)
+Bộ cài không đưa vào lịch sử git (`.gitignore` chặn `*.apk`), mỗi bản đính kèm vào một GitHub Release:
+
+```bash
+gh release create <tag> <file.apk> --target android --prerelease --title "…" --notes "…"
+```
+
+## Trước khi lên Google Play
+
+Danh sách việc cho bên mobile ở `12-release-handover.md`.
 
 1. Tài khoản Google Play Console của **tổ chức MISA**.
 2. Tạo và cất giữ **khoá ký chính thức**. Không đưa khoá vào git.

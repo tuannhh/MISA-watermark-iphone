@@ -27,3 +27,11 @@ Theo yêu cầu của chủ dự án: tách toàn bộ câu chữ ra bảng dị
 **Cần làm trước khi phát hành:** khoá ký chính thức của MISA; xác nhận `applicationId`; thử máy thật: Android 10–12 (hộp chọn ảnh, phím Quay lại), máy 4–6 GB RAM với ảnh 48–108 MP, tắt màn hình giữa lúc xuất, hết dung lượng, TalkBack, ảnh HEIC/Ultra HDR.
 
 **Why:** Yêu cầu trực tiếp của chủ dự án.
+
+### 5. Bộ cài thử và bàn giao phát hành (2026-12-28)
+
+- Chủ dự án nhận APK để thử trên điện thoại của mình và phản hồi tốt.
+- Đưa bộ cài lên [GitHub Releases](https://github.com/tuannhh/MISA-watermark-iphone/releases/tag/android-v1.0-ban-thu), không đưa vào lịch sử git.
+- Chủ dự án báo đã nhờ được bên dự án mobile kiểm tra và phát hành. Viết `12-release-handover.md`.
+
+**Why:** Bên phát hành là đội khác, cần một chỗ ghi rõ việc bắt buộc và những ca chưa kiểm trên máy thật.
