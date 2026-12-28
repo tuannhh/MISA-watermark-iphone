@@ -65,6 +65,8 @@ xcrun devicectl device process launch --device <UDID iPad> <bundle ID ở trên>
 
 ## Phát hành (chưa thực hiện)
 
+Bên dự án mobile sẽ kiểm tra và phát hành, danh sách việc ở `12-release-handover.md`.
+
 Kế hoạch đã trao đổi với chủ dự án:
 
 1. Đăng nhập tài khoản Apple Developer **tổ chức MISA** trong Xcode (Settings › Accounts).

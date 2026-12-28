@@ -126,3 +126,9 @@
 **Chưa kiểm được qua cả ba vòng, cần thử trước khi phát hành:** iPad (bảng chia sẻ dạng popover, bố cục rộng) với bản này; iOS 26 trở lên (`glassEffect`, `safeAreaBar`); máy thật với ảnh 48 MP, khoá màn hình khi đang xuất, ảnh iCloud khi mất mạng, hết dung lượng; VoiceOver thật; hộp xin quyền lần đầu của hệ thống.
 
 **Why:** Yêu cầu trực tiếp của chủ dự án.
+
+### 9. Bàn giao phát hành (2026-12-28)
+
+Chủ dự án báo đã nhờ được bên dự án mobile kiểm tra và phát hành. Viết `12-release-handover.md`: việc bắt buộc trước khi phát hành (ký, bundle ID, khai báo quyền riêng tư của Apple) và những ca chưa kiểm trên máy thật.
+
+**Why:** Bên phát hành là đội khác, cần một chỗ ghi rõ những gì còn thiếu.

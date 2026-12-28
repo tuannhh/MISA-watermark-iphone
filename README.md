@@ -9,7 +9,7 @@ App iPhone/iPad chèn watermark hàng loạt cho ảnh sự kiện, chạy **ho�
 - Giao diện tiếng Việt và tiếng Anh, cỡ chữ theo máy.
 - Lưu vào app Ảnh (giữ DPI/EXIF) hoặc chia sẻ / lưu vào app Tệp.
 
-Bản Android nằm ở nhánh `android`.
+Bản Android nằm ở nhánh `android`. Việc kiểm tra và phát hành: [`memory-bank/12-release-handover.md`](memory-bank/12-release-handover.md).
 
 ## Bắt đầu
 
