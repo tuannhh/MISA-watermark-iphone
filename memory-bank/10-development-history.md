@@ -97,7 +97,7 @@
 
 - Commit đầu `fa974c6`, push lên repo **riêng tư** https://github.com/tuannhh/MISA-watermark-iphone (remote `origin`, nhánh `main`).
 - Chủ dự án cắm iPad gen 10 (iPadOS 18.7.8) và bật Chế độ nhà phát triển. Đã thêm tài khoản team MISA JSC vào Xcode, nhưng tài khoản này thiếu quyền Certificates, Identifiers & Profiles nên chưa ký được bằng team MISA (chi tiết và cách gỡ ở `07-deployment-infrastructure.md`). Đang chờ Admin MISA cấp quyền.
-- Tạm thời ký bằng Personal Team với bundle ID tạm `dev.personal.misawatermark.riêng` (truyền qua dòng lệnh, không sửa project). Build và cài lên iPad thành công. App chỉ mở được sau khi người dùng bấm Tin cậy chứng chỉ trên iPad.
+- Tạm thời ký bằng Personal Team với bundle ID tạm riêng (truyền qua dòng lệnh, không sửa project). Build và cài lên iPad thành công. App chỉ mở được sau khi người dùng bấm Tin cậy chứng chỉ trên iPad.
 
 **Why:** Chủ dự án không có iPhone, cần thử trên máy thật trong lúc chờ quyền team MISA.
 
@@ -131,4 +131,6 @@
 
 Chủ dự án báo đã nhờ được bên dự án mobile kiểm tra và phát hành. Viết `12-release-handover.md`: việc bắt buộc trước khi phát hành (ký, bundle ID, khai báo quyền riêng tư của Apple) và những ca chưa kiểm trên máy thật.
 
-**Why:** Bên phát hành là đội khác, cần một chỗ ghi rõ những gì còn thiếu.
+Theo yêu cầu của chủ dự án: thêm `Resources/PrivacyInfo.xcprivacy` (không thu thập dữ liệu, không theo dõi; `UserDefaults` lý do CA92.1, dung lượng trống lý do E174.1) và chuyển repo GitHub sang **công khai**. Đã bỏ mã thiết bị iPad khỏi tài liệu.
+
+**Why:** Bên phát hành là đội khác, cần một chỗ ghi rõ những gì còn thiếu; Apple từ chối bản tải lên nếu thiếu khai báo.

@@ -6,7 +6,7 @@ Từ 2026-12-28, chủ dự án đã nhờ được bên dự án mobile kiểm 
 
 | Mục | Ở đâu |
 |---|---|
-| Mã nguồn | Repo riêng tư `tuannhh/MISA-watermark-iphone`, nhánh `main` |
+| Mã nguồn | Repo công khai `tuannhh/MISA-watermark-iphone`, nhánh `main` |
 | Cách build | `07-deployment-infrastructure.md` |
 | Quyền và dữ liệu | `08-security-model.md` |
 
@@ -16,9 +16,10 @@ Chưa có bộ cài iOS: file `.ipa` phải được ký bằng team MISA, dự 
 
 1. **Ký app bằng team MISA JSC.** `DEVELOPMENT_TEAM` đang để trống.
 2. **Chốt bundle ID.** `vn.com.misa.watermark` chỉ là tạm đặt.
-3. **Thêm `PrivacyInfo.xcprivacy`** (chưa có trong project). App dùng hai nhóm API mà Apple bắt khai lý do: `UserDefaults` (`ExportSettingsStore`, `WatermarkLibrary`) và dung lượng trống (`BatchExporter`). Thiếu tệp này App Store Connect có thể từ chối bản tải lên.
-4. Khai báo trên App Store Connect: app không thu thập dữ liệu; không dùng mã hoá riêng (`ITSAppUsesNonExemptEncryption` chưa đặt nên sẽ bị hỏi ở mỗi bản build).
-5. Tăng `CURRENT_PROJECT_VERSION` ở mỗi lần tải lên.
+3. Khai báo trên App Store Connect: app không thu thập dữ liệu; không dùng mã hoá riêng (`ITSAppUsesNonExemptEncryption` chưa đặt nên sẽ bị hỏi ở mỗi bản build).
+4. Tăng `CURRENT_PROJECT_VERSION` ở mỗi lần tải lên.
+
+Đã có sẵn `MISAWatermark/Resources/PrivacyInfo.xcprivacy`: không thu thập dữ liệu, không theo dõi, khai lý do dùng `UserDefaults` và dung lượng trống. Dùng thêm API nào trong danh sách của Apple thì phải bổ sung vào tệp này.
 
 ## Đã kiểm
 
