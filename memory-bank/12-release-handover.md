@@ -6,7 +6,7 @@ Từ 2026-12-28, chủ dự án đã nhờ được bên dự án mobile kiểm 
 
 | Mục | Ở đâu |
 |---|---|
-| Mã nguồn | Repo riêng tư `tuannhh/MISA-watermark-iphone`, nhánh `android` |
+| Mã nguồn | Repo công khai `tuannhh/MISA-watermark-iphone`, nhánh `android` |
 | Bộ cài thử | [GitHub Releases, `android-v1.0-ban-thu`](https://github.com/tuannhh/MISA-watermark-iphone/releases/tag/android-v1.0-ban-thu): `MISA-Watermark-1.0-ban-thu.apk` |
 | Cách build | `07-deployment-infrastructure.md` |
 | Quyền và dữ liệu | `08-security-model.md` |

@@ -33,5 +33,6 @@ Theo yêu cầu của chủ dự án: tách toàn bộ câu chữ ra bảng dị
 - Chủ dự án nhận APK để thử trên điện thoại của mình và phản hồi tốt.
 - Đưa bộ cài lên [GitHub Releases](https://github.com/tuannhh/MISA-watermark-iphone/releases/tag/android-v1.0-ban-thu), không đưa vào lịch sử git.
 - Chủ dự án báo đã nhờ được bên dự án mobile kiểm tra và phát hành. Viết `12-release-handover.md`.
+- Theo yêu cầu của chủ dự án, repo GitHub chuyển sang **công khai**.
 
 **Why:** Bên phát hành là đội khác, cần một chỗ ghi rõ việc bắt buộc và những ca chưa kiểm trên máy thật.
