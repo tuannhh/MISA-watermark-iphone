@@ -5,6 +5,9 @@ struct WatermarkLibraryView: View {
     @State private var showAdd = false
     @State private var errorMessage: String?
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// iPad, hoặc cỡ chữ trợ năng (thanh trên sẽ cắt cụt tiêu đề): đặt tiêu đề trong nội dung để chữ xuống dòng được.
+    private var titleInContent: Bool { horizontalSizeClass == .regular || dynamicTypeSize.isAccessibilitySize }
 
     var body: some View {
         NavigationStack {
@@ -23,7 +26,7 @@ struct WatermarkLibraryView: View {
                     .onDelete(perform: delete)
                 } header: {
                     // iPad: thanh trên chỉ hiện logo, nên tiêu đề nằm trong nội dung.
-                    if horizontalSizeClass == .regular {
+                    if titleInContent {
                         Text("Mẫu watermark")
                             .font(.largeTitle.weight(.bold))
                             .foregroundStyle(Color(uiColor: .label))
@@ -39,7 +42,7 @@ struct WatermarkLibraryView: View {
             .readableWidth()
             .ambientFormBackground()
             .navigationTitle("Mẫu watermark")
-            .navigationBarTitleDisplayMode(horizontalSizeClass == .regular ? .inline : .large)
+            .toolbarTitleDisplayMode(titleInContent ? .inline : .large)
             .navigationDestination(for: UUID.self) { id in
                 WatermarkEditorView(templateID: id)
             }

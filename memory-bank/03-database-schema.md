@@ -34,7 +34,7 @@ Mẫu có sẵn có `id` cố định `6C1B7E2A-0000-4000-8000-00000000A001`. N�
 
 ## 3. File tạm — `tmp/Exports/`
 
-Ảnh vừa xuất, tên dạng `MISA_WM_<yyyyMMdd_HHmmss>_<NNN>.jpg|heic`. Thư mục này **bị xoá và tạo lại ở đầu mỗi lần xuất**. Nó chỉ phục vụ nút Chia sẻ / Lưu vào Tệp.
+Ảnh vừa xuất, tên dạng `MISA_WM_<yyyyMMdd_HHmmss>_<NNN>.jpg|heic`. Thư mục này **bị xoá và tạo lại ở đầu mỗi lần xuất**. Nó chỉ phục vụ nút Chia sẻ / Lưu vào Tệp và nút "Lưu vào app Ảnh" (lưu lại ảnh chưa lưu được). Khi đóng màn kết quả, thư mục bị xoá nếu mọi ảnh đã lưu và chưa chia sẻ; nếu đã chia sẻ thì giữ lại (AirDrop có thể còn đọc) và dọn ở lần xuất hoặc lần mở app sau.
 
 ## Lịch sử thay đổi lược đồ
 

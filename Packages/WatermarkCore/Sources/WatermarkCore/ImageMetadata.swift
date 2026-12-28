@@ -5,6 +5,9 @@ import ImageIO
 /// Giữ thông tin chụp (EXIF/TIFF/IPTC), đặt lại hướng = 1 (pixel đã xoay đúng),
 /// ghi DPI theo thiết lập, xoá GPS + địa danh nếu bật `stripLocation`.
 enum ImageMetadata {
+    /// Dấu app ghi vào ảnh xuất, để nhận ra ảnh đã gắn watermark khi người dùng chọn nhầm lại.
+    static let marker = "MISA Watermark"
+
     static let iptcLocationKeys: [CFString] = [
         kCGImagePropertyIPTCCity,
         kCGImagePropertyIPTCSubLocation,
@@ -25,6 +28,7 @@ enum ImageMetadata {
 
         var tiff = (source[kCGImagePropertyTIFFDictionary] as? [CFString: Any]) ?? [:]
         tiff[kCGImagePropertyTIFFOrientation] = 1
+        tiff[kCGImagePropertyTIFFSoftware] = marker
         tiff[kCGImagePropertyTIFFXResolution] = dpi
         tiff[kCGImagePropertyTIFFYResolution] = dpi
         tiff[kCGImagePropertyTIFFResolutionUnit] = 2 // inch

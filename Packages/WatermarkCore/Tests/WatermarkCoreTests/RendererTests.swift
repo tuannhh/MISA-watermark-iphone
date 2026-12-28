@@ -68,6 +68,15 @@ struct RendererTests {
         #expect(props[kCGImagePropertyGPSDictionary] != nil)
     }
 
+    @Test("Nhận ra ảnh do chính app xuất, cả JPEG lẫn HEIC", arguments: [OutputFormat.jpeg, .heic])
+    func marksOwnOutput(format: OutputFormat) throws {
+        let source = TestImages.jpegData(TestImages.solid(width: 800, height: 600, red: 1, green: 0, blue: 0))
+        #expect(!WatermarkRenderer.isOwnOutput(source))
+        var options = ExportOptions.default
+        options.format = format
+        #expect(WatermarkRenderer.isOwnOutput(try WatermarkRenderer.export(sourceData: source, watermark: blueBanner, options: options)))
+    }
+
     @Test("Xuất HEIC có DPI")
     func heic() throws {
         let source = TestImages.jpegData(TestImages.solid(width: 1200, height: 900, red: 1, green: 0, blue: 0))
@@ -135,6 +144,7 @@ struct RendererTests {
         let preview = try WatermarkRenderer.renderPreview(sourceData: source, watermark: blueBanner, options: options, maxDisplayWidth: 1200)
         #expect(preview.exportSize == PixelSize(width: 3000, height: 2250))
         #expect(preview.image.width == 1200 && preview.image.height == 900)
+        #expect(abs(preview.watermarkScale - 3000 / Double(blueBanner.landscape.width)) < 0.001)
         let thumb = try WatermarkRenderer.decodeThumbnail(sourceData: source, maxWidth: 360)
         #expect(thumb.width == 360 && thumb.height == 270)
     }

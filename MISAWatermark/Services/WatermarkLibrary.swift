@@ -12,11 +12,11 @@ enum LibraryError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .emptyName: return "Vui lòng nhập tên mẫu."
-        case .builtInLocked: return "Không thể xoá hoặc thay ảnh của mẫu có sẵn."
-        case .notFound: return "Không tìm thấy mẫu watermark."
-        case .missingFile(let name): return "Thiếu file ảnh watermark (\(name))."
-        case .unsafeFileName: return "Tên file watermark không hợp lệ."
+        case .emptyName: return String(localized: "Vui lòng nhập tên mẫu.")
+        case .builtInLocked: return String(localized: "Không thể xoá hoặc thay ảnh của mẫu có sẵn.")
+        case .notFound: return String(localized: "Không tìm thấy mẫu watermark.")
+        case .missingFile(let name): return String(localized: "Thiếu file ảnh watermark (\(name)).")
+        case .unsafeFileName: return String(localized: "Tên file watermark không hợp lệ.")
         }
     }
 }
@@ -77,7 +77,7 @@ final class WatermarkLibrary {
                 // Không ghi đè file hỏng: đổi tên để còn khôi phục bằng tay.
                 let backup = directory.appendingPathComponent("templates.corrupt-\(Int(Date().timeIntervalSince1970)).json")
                 try? fm.moveItem(at: indexURL, to: backup)
-                loadWarning = "Danh sách mẫu watermark bị lỗi nên đã được đặt lại. File cũ được giữ lại để khôi phục."
+                loadWarning = String(localized: "Danh sách mẫu watermark bị lỗi nên đã được đặt lại. File cũ được giữ lại để khôi phục.")
             }
         }
         if !loaded.contains(where: { $0.id == Self.builtInID }) {

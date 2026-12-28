@@ -5,6 +5,11 @@ struct MISAWatermarkApp: App {
     @State private var library = WatermarkLibrary()
     @State private var settings = ExportSettingsStore()
 
+    init() {
+        // File tạm còn sót của lần mở app trước.
+        ExportFolder.remove()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

@@ -96,6 +96,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				vi,
+				en,
 				Base,
 			);
 			mainGroup = AA0000000000000000000004;

@@ -110,3 +110,19 @@
 - Vẽ 3 mẫu icon app mới không dùng logo MISA (dải băng trên ảnh, giọt nước + dấu tích, chồng ảnh + chữ W), để ở `build/logo-concepts/` (không vào git). Chủ dự án quyết **giữ icon MISA**, nhưng icon phải có đủ khẩu hiệu: icon giờ dùng logo đầy đủ, rộng 80%, khẩu hiệu vẫn đọc được trên màn hình chính iPhone.
 
 **Why:** Chủ dự án muốn logo có đủ khẩu hiệu "Tin cậy – Tiện ích – Tận tình", ảnh xuất nét nhất, và watermark có sẵn ngay lần tải đầu.
+
+### 8. Sửa theo audit + tiếng Anh (2026-12-28)
+
+**Yêu cầu của chủ dự án:** mỗi bản làm xong thì Fable 5.2 audit, tối đa 3 vòng, tranh luận theo hướng xây dựng, phát hiện phải có bằng chứng và đề xuất. Thêm đa ngôn ngữ (tiếng Việt, tiếng Anh), cỡ chữ theo thiết bị. Làm bản Android ở nhánh riêng `android`, nhánh này chỉ dành cho iPhone/iPad.
+
+**Audit vòng 1 (12 mục) và cách xử lý:** hỏi quyền trước khi xuất và báo rõ ảnh chưa lưu; ghi chú watermark kém nét; giữ màn hình sáng khi xuất; dọn file tạm và kiểm tra dung lượng; VoiceOver cho lưới ảnh; nút "Xong, chọn loạt ảnh mới" và cảnh báo xuất trùng; trạng thái "Đang dừng…"; nút Xong cho bàn phím số; ảnh lưu nằm cuối app Ảnh (`creationDate` là lúc xuất, ngày chụp vẫn trong EXIF); danh sách lỗi có ảnh nhỏ và xuất lại; ghi nhận bộ nhớ và HDR; xem trước vuốt và phóng to được.
+
+**Thêm:** bảng dịch tiếng Anh (mục "Đa ngôn ngữ" ở `06`); ảnh do app xuất có dấu riêng để cảnh báo khi chọn lại; nhãn "Thêm mẫu" bị chìm vào nền kính trên iOS 18, đổi sang màu nhấn; tiêu đề không còn bị cắt ở cỡ chữ Trợ năng.
+
+**Audit vòng 2 (12 mục cũ đạt, 8 phát hiện mới, đồng ý cả 8):** mở bảng chia sẻ rồi huỷ không còn bị tính là đã chia sẻ; ô số tuỳ chỉnh chỉ ghi khi gõ xong; làm tiếp được sau khi Dừng; số thứ tự ở màn xem lớn đọc được; đánh dấu đúng ô ảnh đã có watermark; hàng Ngôn ngữ có biểu tượng; tiêu đề bước xếp dọc và nút Xuất chặn cỡ chữ ở cỡ Trợ năng; hộp quyền báo trước là app sẽ mở lại.
+
+**Audit vòng 3 (vòng cuối): cả 8 mục đạt, không có mục nào phải sửa trước khi commit.** Đã làm thêm góp ý nhỏ: số sai trong ô "Số pixel" được trả về cả khi đang chọn "Giữ nguyên" (sửa theo suy luận từ mã, chưa chạy riêng ca này); ẩn mục "Lưu hình ảnh" trong bảng chia sẻ khi ảnh đã nằm trong app Ảnh, tránh bản trùng; tên tab tiếng Anh đổi thành "Watermark photos". Giữ nguyên: "Sao chép" vẫn tính là đã chia sẻ.
+
+**Chưa kiểm được qua cả ba vòng, cần thử trước khi phát hành:** iPad (bảng chia sẻ dạng popover, bố cục rộng) với bản này; iOS 26 trở lên (`glassEffect`, `safeAreaBar`); máy thật với ảnh 48 MP, khoá màn hình khi đang xuất, ảnh iCloud khi mất mạng, hết dung lượng; VoiceOver thật; hộp xin quyền lần đầu của hệ thống.
+
+**Why:** Yêu cầu trực tiếp của chủ dự án.

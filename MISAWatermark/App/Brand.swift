@@ -160,14 +160,18 @@ struct BrandButtonStyle: ButtonStyle {
 /// Tiêu đề một bước trên màn chính: số thứ tự trong vòng tròn màu thương hiệu + tên bước.
 struct StepHeader<Trailing: View>: View {
     let number: Int
-    let title: String
+    let title: LocalizedStringKey
     var subtitle: String?
     @ViewBuilder var trailing: () -> Trailing
     /// Vòng số to theo cỡ chữ của máy.
     @ScaledMetric(relativeTo: .headline) private var badgeSize: CGFloat = 30
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        HStack(spacing: 12) {
+        // Cỡ chữ trợ năng: xếp dọc để tiêu đề dùng hết bề ngang, không gãy giữa từ.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        layout {
             Text(verbatim: "\(number)")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(.white)
@@ -182,7 +186,7 @@ struct StepHeader<Trailing: View>: View {
                     Text(subtitle).font(.caption).foregroundStyle(.secondary)
                 }
             }
-            Spacer(minLength: 8)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: 8) }
             trailing()
         }
         .accessibilityElement(children: .contain)
@@ -190,7 +194,7 @@ struct StepHeader<Trailing: View>: View {
 }
 
 extension StepHeader where Trailing == EmptyView {
-    init(number: Int, title: String, subtitle: String? = nil) {
+    init(number: Int, title: LocalizedStringKey, subtitle: String? = nil) {
         self.init(number: number, title: title, subtitle: subtitle) { EmptyView() }
     }
 }

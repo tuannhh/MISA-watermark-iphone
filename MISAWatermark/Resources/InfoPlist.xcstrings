@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "vi",
+  "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MISA Watermark needs permission to add photos so it can save watermarked photos to Photos. The app does not read your photo library."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MISA Watermark cần quyền thêm ảnh để lưu ảnh đã chèn watermark vào app Ảnh. App không đọc thư viện ảnh của bạn."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

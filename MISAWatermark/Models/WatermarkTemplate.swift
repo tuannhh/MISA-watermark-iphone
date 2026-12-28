@@ -22,10 +22,10 @@ struct WatermarkTemplate: Identifiable, Codable, Equatable, Hashable {
     func hash(into hasher: inout Hasher) { hasher.combine(id) }
 
     var summary: String {
-        var parts = ["Đặt ở \(layout.position.label.lowercased())"]
-        if layout.clampedOpacity < 1 { parts.append("đậm \(Int((layout.clampedOpacity * 100).rounded()))%") }
-        if layout.clampedMarginPercent > 0 { parts.append("lề \(Int(layout.clampedMarginPercent.rounded()))%") }
-        if portraitFile != nil { parts.append("có bản ảnh dọc") }
+        var parts = [layout.position == .bottom ? String(localized: "Đặt ở dưới") : String(localized: "Đặt ở trên")]
+        if layout.clampedOpacity < 1 { parts.append(String(localized: "đậm \(Int((layout.clampedOpacity * 100).rounded()))%")) }
+        if layout.clampedMarginPercent > 0 { parts.append(String(localized: "lề \(Int(layout.clampedMarginPercent.rounded()))%")) }
+        if portraitFile != nil { parts.append(String(localized: "có bản ảnh dọc")) }
         return parts.joined(separator: " · ")
     }
 }

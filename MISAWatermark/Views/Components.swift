@@ -41,6 +41,20 @@ struct WatermarkThumbnail: View {
     }
 }
 
+/// Lưu ý khi ảnh watermark hẹp hơn ảnh 12 MP của iPhone (rộng khoảng 4000 px).
+struct LowResolutionNote: View {
+    static let sharpWidth = 4000
+    let image: CGImage?
+
+    var body: some View {
+        if let image, image.width < Self.sharpWidth {
+            Text("Ảnh này rộng \(String(image.width)) px. Trên ảnh xuất rộng hơn mức đó, watermark sẽ kém nét hơn ảnh.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
 /// Nút chọn ảnh watermark từ app Ảnh hoặc app Tệp. Trả về dữ liệu file gốc.
 struct WatermarkImagePickerButton<Label: View>: View {
     let onPicked: (Data) -> Void
@@ -64,7 +78,7 @@ struct WatermarkImagePickerButton<Label: View>: View {
             case .success(let url):
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                do { onPicked(try Data(contentsOf: url)) } catch { onError("Không đọc được file: \(error.localizedDescription)") }
+                do { onPicked(try Data(contentsOf: url)) } catch { onError(String(localized: "Không đọc được file: \(error.localizedDescription)")) }
             case .failure(let error):
                 onError(error.localizedDescription)
             }

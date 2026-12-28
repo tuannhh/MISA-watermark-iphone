@@ -1,0 +1,1613 @@
+{
+  "sourceLanguage" : "vi",
+  "strings" : {
+    "%lld ảnh do app xuất ra trước đó, đã có watermark. Xuất lại sẽ thành hai watermark." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo was exported by this app and already has a watermark. Exporting it again adds a second one."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos were exported by this app and already have a watermark. Exporting them again adds a second one."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld ảnh trong loạt này vừa được lưu vào app Ảnh. Xuất lại sẽ có hai bản." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo in this batch was just saved to Photos. Exporting again creates a second copy."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos in this batch were just saved to Photos. Exporting again creates a second copy of each."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "100% cho ảnh nét nhất nhưng file nặng. Muốn gửi nhanh qua mạng, chọn khoảng 90%." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "100% gives the sharpest photos but large files. To send quickly, choose about 90%."
+          }
+        }
+      }
+    },
+    "App dùng ngôn ngữ và cỡ chữ của máy. Muốn đổi riêng cho app, chạm để mở Cài đặt rồi chọn Ngôn ngữ. Nếu không thấy mục này, hãy thêm ngôn ngữ thứ hai trong Cài đặt chung của máy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app follows your device’s language and text size. To change the language for this app only, tap to open Settings, then choose Language. If you don’t see it, add a second language in your device’s General settings."
+          }
+        }
+      }
+    },
+    "Bạn đã dừng giữa chừng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You stopped before it finished."
+          }
+        }
+      }
+    },
+    "Bản cho ảnh dọc (tuỳ chọn)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portrait version (optional)"
+          }
+        }
+      }
+    },
+    "Bỏ bản ảnh dọc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove portrait version"
+          }
+        }
+      }
+    },
+    "Bỏ các ảnh này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove these photos"
+          }
+        }
+      }
+    },
+    "Bỏ hết" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all"
+          }
+        }
+      }
+    },
+    "Bỏ ảnh này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this photo"
+          }
+        }
+      }
+    },
+    "Bố cục" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Layout"
+          }
+        }
+      }
+    },
+    "Chia sẻ / Lưu vào Tệp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share / Save to Files"
+          }
+        }
+      }
+    },
+    "Chiều ngang" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width"
+          }
+        }
+      }
+    },
+    "Chèn watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watermark photos"
+          }
+        }
+      }
+    },
+    "Chưa được phép lưu vào app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No permission to save to Photos"
+          }
+        }
+      }
+    },
+    "Chạm vào ảnh để xem lớn, chạm dấu ✕ để bỏ ảnh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a photo to enlarge it, tap ✕ to remove it."
+          }
+        }
+      }
+    },
+    "Chạm để chọn ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to choose photos"
+          }
+        }
+      }
+    },
+    "Chất lượng %lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quality %lld%%"
+          }
+        }
+      }
+    },
+    "Chọn từ app Tệp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from Files"
+          }
+        }
+      }
+    },
+    "Chọn từ app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose from Photos"
+          }
+        }
+      }
+    },
+    "Chọn watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a watermark"
+          }
+        }
+      }
+    },
+    "Chọn được nhiều ảnh cùng lúc từ app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can pick many photos at once"
+          }
+        }
+      }
+    },
+    "Chọn ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose photos"
+          }
+        }
+      }
+    },
+    "Chọn ảnh khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another image"
+          }
+        }
+      }
+    },
+    "Chọn ảnh watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose watermark image"
+          }
+        }
+      }
+    },
+    "Có %lld lỗi" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld error"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld errors"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Có %lld ảnh CHƯA nằm trong app Ảnh." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo is NOT in Photos yet."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos are NOT in Photos yet."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Có %lld ảnh chưa được lưu" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo not saved"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos not saved"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Có sẵn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Built-in"
+          }
+        }
+      }
+    },
+    "DPI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPI"
+          }
+        }
+      }
+    },
+    "DPI chỉ là thông tin ghi kèm file, dùng khi in ấn. Nó không làm ảnh nét hơn; độ nét do số pixel chiều ngang quyết định. Lưu ý: Zalo, Facebook thường xoá thông tin này khi gửi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPI is only a tag stored in the file for printing. It doesn’t make photos sharper; sharpness depends on the width in pixels. Note: Zalo and Facebook usually remove this tag when sending."
+          }
+        }
+      }
+    },
+    "Danh sách mẫu watermark bị lỗi nên đã được đặt lại. File cũ được giữ lại để khôi phục." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark list was damaged and has been reset. The old file was kept for recovery."
+          }
+        }
+      }
+    },
+    "Dùng mẫu này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this watermark"
+          }
+        }
+      }
+    },
+    "Dưới" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom"
+          }
+        }
+      }
+    },
+    "Dừng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Giá trị DPI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DPI value"
+          }
+        }
+      }
+    },
+    "Giữ lại %lld ảnh chưa xuất để làm tiếp" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keep %lld photo that wasn’t exported"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Keep %lld photos that weren’t exported"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Giữ nguyên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original"
+          }
+        }
+      }
+    },
+    "Giữ nguyên kích thước" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original size"
+          }
+        }
+      }
+    },
+    "Huỷ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Hãy bấm Chia sẻ / Lưu vào Tệp để giữ các ảnh này trước. Đổi quyền trong Cài đặt sẽ làm app khởi động lại và mất ảnh vừa xuất." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Share / Save to Files to keep these photos first. Changing the permission in Settings restarts the app and the exported photos will be lost."
+          }
+        }
+      }
+    },
+    "Khác" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "Không ghi được ảnh đầu ra." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t write the exported photo."
+          }
+        }
+      }
+    },
+    "Không giải mã được ảnh." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t decode this photo."
+          }
+        }
+      }
+    },
+    "Không lấy được ảnh. Nếu ảnh nằm trên iCloud, hãy kết nối mạng rồi thử lại." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t get this photo. If it’s in iCloud, connect to the internet and try again."
+          }
+        }
+      }
+    },
+    "Không thể xoá hoặc thay ảnh của mẫu có sẵn." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The built-in watermark can’t be deleted or replaced."
+          }
+        }
+      }
+    },
+    "Không thực hiện được" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t complete"
+          }
+        }
+      }
+    },
+    "Không tìm thấy mẫu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watermark not found"
+          }
+        }
+      }
+    },
+    "Không tìm thấy mẫu watermark." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watermark not found."
+          }
+        }
+      }
+    },
+    "Không tạo được thư mục tạm. Hãy kiểm tra dung lượng trống của máy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t create a temporary folder. Check your device’s free storage."
+          }
+        }
+      }
+    },
+    "Không đọc được" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t read"
+          }
+        }
+      }
+    },
+    "Không đọc được file ảnh (file hỏng hoặc không phải ảnh)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read this photo (damaged file or not an image)."
+          }
+        }
+      }
+    },
+    "Không đọc được file: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read the file: %@"
+          }
+        }
+      }
+    },
+    "Không đủ bộ nhớ để xử lý ảnh này." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough memory to process this photo."
+          }
+        }
+      }
+    },
+    "Kích thước" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        }
+      }
+    },
+    "Kích thước, DPI, định dạng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size, DPI, format"
+          }
+        }
+      }
+    },
+    "Kết quả" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result"
+          }
+        }
+      }
+    },
+    "Lưu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Lưu vào app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Photos"
+          }
+        }
+      }
+    },
+    "Lề %lld%% chiều ngang" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margin %lld%% of width"
+          }
+        }
+      }
+    },
+    "Lề 0% = watermark phủ sát mép ảnh (khuyến nghị với băng watermark)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Margin 0% = the watermark reaches the photo’s edges (recommended for banners)."
+          }
+        }
+      }
+    },
+    "MISA – Tin cậy, Tiện ích, Tận tình" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MISA – Tin cậy, Tiện ích, Tận tình"
+          }
+        }
+      }
+    },
+    "Màn hình sẽ không tự tắt trong lúc xuất. Đừng chuyển sang app khác cho tới khi xong." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The screen stays on while exporting. Please don’t switch to another app until it’s done."
+          }
+        }
+      }
+    },
+    "Máy không hỗ trợ xuất định dạng %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device can’t export the %@ format."
+          }
+        }
+      }
+    },
+    "Máy sắp hết dung lượng trống nên đã dừng ở ảnh %lld. Hãy giải phóng bộ nhớ rồi xuất lại." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped at photo %lld because storage is almost full. Free up some space, then export again."
+          }
+        }
+      }
+    },
+    "Mẫu watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watermarks"
+          }
+        }
+      }
+    },
+    "Mẫu đang dùng có dấu ✓. Vuốt sang trái để xoá mẫu bạn tự thêm. Ảnh watermark nên là PNG nền trong suốt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The one in use has a ✓. Swipe left to delete a watermark you added. Watermark images should be PNG with a transparent background."
+          }
+        }
+      }
+    },
+    "Mở Cài đặt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "Ngang %@ px" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width %@ px"
+          }
+        }
+      }
+    },
+    "Ngôn ngữ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Nhập số từ %@ đến %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a number from %1$@ to %2$@."
+          }
+        }
+      }
+    },
+    "Nên dùng PNG nền trong suốt, thiết kế dạng băng ngang, rộng từ 4000 px (ví dụ 4000×600 px)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best as a transparent PNG banner at least 4000 px wide (for example 4000×600 px)."
+          }
+        }
+      }
+    },
+    "Nếu đóng bây giờ, các ảnh này sẽ mất và phải xuất lại." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you close now, these photos will be lost and must be exported again."
+          }
+        }
+      }
+    },
+    "Phóng to ảnh nhỏ hơn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlarge smaller photos"
+          }
+        }
+      }
+    },
+    "Số pixel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pixels"
+          }
+        }
+      }
+    },
+    "Thay bản ảnh dọc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace portrait version"
+          }
+        }
+      }
+    },
+    "Thay ảnh watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace watermark image"
+          }
+        }
+      }
+    },
+    "Thiết lập xuất" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export settings"
+          }
+        }
+      }
+    },
+    "Thiếu file ảnh watermark (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark image file is missing (%@)."
+          }
+        }
+      }
+    },
+    "Thêm bản cho ảnh dọc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add portrait version"
+          }
+        }
+      }
+    },
+    "Thêm mẫu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add new"
+          }
+        }
+      }
+    },
+    "Thêm mẫu watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New watermark"
+          }
+        }
+      }
+    },
+    "Thêm ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add photos"
+          }
+        }
+      }
+    },
+    "Thông báo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notice"
+          }
+        }
+      }
+    },
+    "Thử lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "Tiếng Việt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        }
+      }
+    },
+    "Trong Cài đặt, chọn Ảnh rồi cho phép thêm ảnh. App sẽ mở lại và bạn cần chọn lại ảnh. Hoặc cứ xuất, sau đó chia sẻ hoặc lưu vào app Tệp." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, choose Photos and allow adding photos. The app will restart and you’ll need to choose your photos again. Or export anyway, then share or save to Files."
+          }
+        }
+      }
+    },
+    "Trên" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top"
+          }
+        }
+      }
+    },
+    "Trên ảnh dọc, cùng một watermark phủ ngang sẽ trông nhỏ hơn. Thêm bản thiết kế riêng cho ảnh dọc để app tự chọn theo hướng ảnh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On portrait photos the same banner looks smaller. Add a separate portrait design and the app picks the right one for each photo."
+          }
+        }
+      }
+    },
+    "Tuỳ chỉnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Custom"
+          }
+        }
+      }
+    },
+    "Tên file watermark không hợp lệ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark file name isn’t valid."
+          }
+        }
+      }
+    },
+    "Tên mẫu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Tạo thêm bản trùng?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create duplicates?"
+          }
+        }
+      }
+    },
+    "Tối đa %lld ảnh mỗi lần" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to %lld photos at a time"
+          }
+        }
+      }
+    },
+    "Tổng dung lượng %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total size %@"
+          }
+        }
+      }
+    },
+    "Tự lưu vào app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Photos automatically"
+          }
+        }
+      }
+    },
+    "Vui lòng nhập tên mẫu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a name."
+          }
+        }
+      }
+    },
+    "Ví dụ: Hội nghị khách hàng 2027" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example: Customer Conference 2027"
+          }
+        }
+      }
+    },
+    "Vẫn xuất" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export anyway"
+          }
+        }
+      }
+    },
+    "Vẫn xuất để chia sẻ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export to share"
+          }
+        }
+      }
+    },
+    "Vẫn đóng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close anyway"
+          }
+        }
+      }
+    },
+    "Vị trí" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "Watermark bị phóng to %@ lần nên kém nét hơn ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark is enlarged %@×, so it’s less sharp than the photo"
+          }
+        }
+      }
+    },
+    "Watermark luôn tự co giãn bằng đúng chiều ngang của ảnh xuất, chiều cao ảnh giữ nguyên tỉ lệ. Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên, trừ khi bật phóng to (phóng to làm ảnh kém nét). Cho phép %@–%@ px." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark always scales to the exported photo’s full width, and photos keep their proportions. Photos smaller than the chosen width stay as they are unless you turn on enlarging (which makes them less sharp). Allowed: %1$@–%2$@ px."
+          }
+        }
+      }
+    },
+    "Xem lớn" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enlarge"
+          }
+        }
+      }
+    },
+    "Xem trước" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        }
+      }
+    },
+    "Xong" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Xong, chọn loạt ảnh mới" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done, choose new photos"
+          }
+        }
+      }
+    },
+    "Xoá mẫu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Xoá mẫu \"%@\"?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete “%@”?"
+          }
+        }
+      }
+    },
+    "Xoá mẫu này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this watermark"
+          }
+        }
+      }
+    },
+    "Xoá vị trí GPS trong ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove GPS location from photos"
+          }
+        }
+      }
+    },
+    "Xuất %lld ảnh" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Export %lld photo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Export %lld photos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Xuất ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export photos"
+          }
+        }
+      }
+    },
+    "có bản ảnh dọc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "has portrait version"
+          }
+        }
+      }
+    },
+    "lề %lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "margin %lld%%"
+          }
+        }
+      }
+    },
+    "px" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "px"
+          }
+        }
+      }
+    },
+    "Đang dùng mẫu này" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In use"
+          }
+        }
+      }
+    },
+    "Đang dừng…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopping…"
+          }
+        }
+      }
+    },
+    "Đang hoàn tất ảnh hiện tại rồi dừng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finishing the current photo, then stopping."
+          }
+        }
+      }
+    },
+    "Đang xuất ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporting"
+          }
+        }
+      }
+    },
+    "Đã chọn %lld ảnh" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo selected"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Đã có watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already watermarked"
+          }
+        }
+      }
+    },
+    "Đã lưu %lld ảnh vào cuối app Ảnh" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photo saved at the end of your Photos library"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld photos saved at the end of your Photos library"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Đã xuất %lld/%lld ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exported %1$lld/%2$lld photos"
+          }
+        }
+      }
+    },
+    "Đã xuất nhưng chưa lưu được vào app Ảnh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exported, but couldn’t be saved to Photos."
+          }
+        }
+      }
+    },
+    "Đã xử lý %lld trên %lld ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Processed %1$lld of %2$lld photos"
+          }
+        }
+      }
+    },
+    "Đóng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Đặt ở dưới" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the bottom"
+          }
+        }
+      }
+    },
+    "Đặt ở trên" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "At the top"
+          }
+        }
+      }
+    },
+    "Định dạng" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        }
+      }
+    },
+    "Độ phân giải in (DPI)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Print resolution (DPI)"
+          }
+        }
+      }
+    },
+    "Độ đậm %lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacity %lld%%"
+          }
+        }
+      }
+    },
+    "đậm %lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "opacity %lld%%"
+          }
+        }
+      }
+    },
+    "Ảnh %lld trên %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Ảnh %lld trên %lld, không đọc được" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %1$lld of %2$lld, can’t be read"
+          }
+        }
+      }
+    },
+    "Ảnh %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Ảnh này rộng %@ px. Trên ảnh xuất rộng hơn mức đó, watermark sẽ kém nét hơn ảnh." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This image is %@ px wide. On wider exported photos the watermark will look less sharp than the photo."
+          }
+        }
+      }
+    },
+    "Ảnh quá lớn (%@ MP). Giới hạn %@ MP." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This photo is too large (%1$@ MP). The limit is %2$@ MP."
+          }
+        }
+      }
+    },
+    "Ảnh watermark (bắt buộc)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watermark image (required)"
+          }
+        }
+      }
+    },
+    "Ảnh watermark chính" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Main watermark image"
+          }
+        }
+      }
+    },
+    "Ảnh watermark của mẫu này sẽ bị xoá khỏi app. Không hoàn tác được." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its images will be deleted from the app. This can’t be undone."
+          }
+        }
+      }
+    },
+    "Ảnh watermark quá lớn. Mỗi cạnh tối đa %@ px." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The watermark image is too large. Each side can be at most %@ px."
+          }
+        }
+      }
+    },
+    "Ảnh xuất: %@ × %@ px · %@ DPI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export: %1$@ × %2$@ px · %3$@ DPI"
+          }
+        }
+      }
+    },
+    "Ảnh đã chèn watermark" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photo with watermark"
+          }
+        }
+      }
+    },
+    "Ảnh đã xuất luôn có thể chia sẻ hoặc lưu vào app Tệp ở màn kết quả." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can always share exported photos or save them to Files from the result screen."
+          }
+        }
+      }
+    },
+    "Ảnh được xử lý ngay trên máy, không cần mạng." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos are processed on your device. No internet needed."
+          }
+        }
+      }
+    },
+    "ảnh" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "photos"
+          }
+        }
+      }
+    },
+    "Ở lại" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stay"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

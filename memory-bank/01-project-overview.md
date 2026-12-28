@@ -20,7 +20,7 @@
 
 ## Người dùng
 
-Nhân viên PR/truyền thông MISA, chủ yếu là người không có nền tảng kỹ thuật. Họ dùng iPhone. Giao diện tiếng Việt, theo phong cách native iOS.
+Nhân viên PR/truyền thông MISA, chủ yếu là người không có nền tảng kỹ thuật. Nhánh này (`main`) là bản iPhone/iPad; bản Android nằm ở nhánh `android`. Giao diện tiếng Việt và tiếng Anh, theo phong cách native.
 
 ## Phạm vi đã chốt (theo yêu cầu chủ dự án, 2026-12-05)
 

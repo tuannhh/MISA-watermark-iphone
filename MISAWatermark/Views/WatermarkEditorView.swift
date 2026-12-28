@@ -20,7 +20,7 @@ struct WatermarkEditorView: View {
                 ContentUnavailableView("Không tìm thấy mẫu", systemImage: "questionmark.square.dashed")
             }
         }
-        .navigationTitle(draft?.name ?? "Mẫu watermark")
+        .navigationTitle(draft?.name ?? String(localized: "Mẫu watermark"))
         .inlineNavigationTitle()
         .onAppear { draft = library.template(id: templateID) }
         .alert("Không thực hiện được", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
@@ -72,6 +72,7 @@ struct WatermarkEditorView: View {
                 WatermarkThumbnail(image: try? library.image(named: template.landscapeFile))
                     .frame(height: 56)
                     .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+                LowResolutionNote(image: try? library.image(named: template.landscapeFile))
                 if !template.isBuiltIn {
                     WatermarkImagePickerButton(onPicked: { data in
                         perform { try library.replaceLandscape(of: template.id, with: data) }
@@ -119,11 +120,11 @@ struct WatermarkEditorView: View {
                 }
                 .pickerStyle(.segmented)
                 VStack(alignment: .leading) {
-                    Text(verbatim: "Độ đậm \(Int((draftBinding.wrappedValue.layout.clampedOpacity * 100).rounded()))%")
+                    Text("Độ đậm \(Int((draftBinding.wrappedValue.layout.clampedOpacity * 100).rounded()))%")
                     Slider(value: draftBinding.layout.opacity, in: WatermarkLayout.opacityRange, step: 0.05)
                 }
                 VStack(alignment: .leading) {
-                    Text(verbatim: "Lề \(Int(draftBinding.wrappedValue.layout.clampedMarginPercent.rounded()))% chiều ngang")
+                    Text("Lề \(Int(draftBinding.wrappedValue.layout.clampedMarginPercent.rounded()))% chiều ngang")
                     Slider(value: draftBinding.layout.marginPercent, in: WatermarkLayout.marginRange, step: 1)
                 }
             } header: {

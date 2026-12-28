@@ -28,6 +28,7 @@ struct AddWatermarkView: View {
                 Section {
                     if let landscapeImage {
                         WatermarkThumbnail(image: landscapeImage).frame(height: 56)
+                        LowResolutionNote(image: landscapeImage)
                     }
                     WatermarkImagePickerButton(onPicked: { data in
                         if let image = validate(data) {
@@ -40,7 +41,7 @@ struct AddWatermarkView: View {
                 } header: {
                     Text("Ảnh watermark (bắt buộc)")
                 } footer: {
-                    Text("Nên dùng PNG nền trong suốt, thiết kế dạng băng ngang (ví dụ 2000×300 px).")
+                    Text("Nên dùng PNG nền trong suốt, thiết kế dạng băng ngang, rộng từ 4000 px (ví dụ 4000×600 px).")
                 }
                 .glassRows()
 
@@ -89,7 +90,7 @@ struct AddWatermarkView: View {
                     }
                     .pickerStyle(.segmented)
                     VStack(alignment: .leading) {
-                        Text(verbatim: "Độ đậm \(Int((layout.clampedOpacity * 100).rounded()))%")
+                        Text("Độ đậm \(Int((layout.clampedOpacity * 100).rounded()))%")
                         Slider(value: $layout.opacity, in: WatermarkLayout.opacityRange, step: 0.05)
                     }
                 }

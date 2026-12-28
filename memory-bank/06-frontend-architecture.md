@@ -1,6 +1,6 @@
 # 06 — Kiến trúc giao diện
 
-App native SwiftUI chạy trên **iPhone và iPad** (`TARGETED_DEVICE_FAMILY = "1,2"`, từ 2026-12-05). iPhone chỉ màn dọc; iPad xoay được cả 4 chiều (bắt buộc nếu muốn hỗ trợ chia đôi màn hình). Giao diện tiếng Việt. Theo ghi nhớ của chủ dự án, mobile phải là **native, không dùng PWA/responsive**.
+App native SwiftUI chạy trên **iPhone và iPad** (`TARGETED_DEVICE_FAMILY = "1,2"`, từ 2026-12-05). iPhone chỉ màn dọc; iPad xoay được cả 4 chiều (bắt buộc nếu muốn hỗ trợ chia đôi màn hình). Giao diện tiếng Việt và tiếng Anh. Theo ghi nhớ của chủ dự án, mobile phải là **native, không dùng PWA/responsive**.
 
 ## Phong cách (từ 2026-12-05, bản "Liquid Glass")
 
@@ -20,6 +20,17 @@ Chủ dự án chê bản đầu "đơn giản như Windows 98" và yêu cầu k
 - Kích thước có gắn với chữ dùng `@ScaledMetric`: vòng số bước, bề ngang thẻ mẫu, ô icon, vòng tiến trình, huy hiệu kết quả, ảnh thu nhỏ trong danh sách mẫu.
 - Đã thử ở mức `accessibility-large` trên Simulator: chữ to, không tràn. Tên mẫu xuống tối đa 2 dòng.
 
+- Ở cỡ chữ Trợ năng, thanh trên của hệ thống cắt cụt tiêu đề, nên hai tab chính chuyển tiêu đề vào nội dung (`titleInContent`) để chữ xuống dòng được.
+
+## Đa ngôn ngữ (từ 2026-12-28)
+
+- Tiếng Việt (gốc, cũng là ngôn ngữ dự phòng cho máy dùng tiếng khác) và tiếng Anh. Bảng dịch: `Resources/Localizable.xcstrings`; câu xin quyền: `Resources/InfoPlist.xcstrings`.
+- Khoá dịch **chính là câu tiếng Việt trong code**. Sửa câu tiếng Việt thì phải sửa khoá trong bảng dịch, nếu không bản tiếng Anh sẽ hiện lại tiếng Việt.
+- `Text("…")`, `Button("…")`, `Label("…")` tự dịch. Chuỗi kiểu `String` phải bọc `String(localized: "…")`. `Text(verbatim:)` chỉ dùng cho số và dữ liệu người dùng.
+- Câu trong `WatermarkCore` được tra ở bảng dịch của app và đánh dấu `manual` (Xcode không tự nhặt được). `swift test`/`wmcli` không có bảng dịch nên hiện tiếng Việt.
+- Câu có số đếm dùng biến thể số ít/số nhiều cho tiếng Anh.
+- Ngôn ngữ theo máy; đổi riêng cho app ở Cài đặt › MISA Watermark › Ngôn ngữ (hàng "Ngôn ngữ" trong Thiết lập xuất mở thẳng tới đó). iOS chỉ hiện mục này khi máy có từ 2 ngôn ngữ trở lên.
+
 ## Điều hướng
 
 `TabView` có 2 tab:
@@ -27,7 +38,7 @@ Chủ dự án chê bản đầu "đơn giản như Windows 98" và yêu cầu k
 1. **Chèn watermark** (`ComposeView`), là màn chính:
    - Các khối được đánh số bước 1-2-3, mỗi khối là một thẻ kính.
    - Khối **1. Chọn watermark**: cuộn ngang các thẻ mẫu, chạm để chọn (viền dải màu + dấu ✓). Ô cuối là "Thêm mẫu", mở `AddWatermarkView` ngay tại đây.
-   - Khối **2. Chọn ảnh**: khi chưa có ảnh thì hiện ô lớn "Chạm để chọn ảnh". Khi đã có ảnh thì hiện lưới xem trước 3 cột. Chạm vào ảnh để mở `PhotoPreviewView`, nhấn giữ để "Bỏ ảnh này". Có nút "Bỏ hết" và nút `+` trên thanh công cụ để thêm ảnh.
+   - Khối **2. Chọn ảnh**: khi chưa có ảnh thì hiện ô lớn "Chạm để chọn ảnh". Khi đã có ảnh thì hiện lưới xem trước 3 cột. Chạm vào ảnh để mở `PhotoPreviewView` (vuốt qua lại giữa các ảnh, chụm để phóng to, nút thùng rác), chạm dấu ✕ ở góc ô để bỏ ảnh. Có nút "Bỏ hết" và nút `+` trên thanh công cụ để thêm ảnh.
    - Khối **3. Thiết lập xuất**: dòng tóm tắt, chạm để mở `ExportSettingsView`.
    - Nút nổi ở đáy **"Xuất N ảnh"**, mở sheet `ExportProgressView`.
 2. **Mẫu watermark** (`WatermarkLibraryView`):
@@ -55,4 +66,4 @@ Chủ dự án chê bản đầu "đơn giản như Windows 98" và yêu cầu k
 
 - Các `@Observable` dùng chung được đưa vào `environment` từ `MISAWatermarkApp`: `WatermarkLibrary`, `ExportSettingsStore`.
 - `PhotoSession` và `BatchExporter` là `@State` riêng của `ComposeView`.
-- Mọi thông báo lỗi hiển thị bằng `alert` tiếng Việt, nội dung lấy từ `errorDescription`.
+- Mọi thông báo lỗi hiển thị bằng `alert`, nội dung lấy từ `errorDescription`.

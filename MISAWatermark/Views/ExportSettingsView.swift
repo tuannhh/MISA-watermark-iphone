@@ -10,10 +10,13 @@ struct ExportSettingsView: View {
     private static let custom = -1
 
     @State private var widthChoice = 0
-    @State private var customWidth = 2048
+    @State private var customWidth = "2048"
     @State private var dpiChoice = 72
-    @State private var customDPI = 300
+    @State private var customDPI = "300"
     @State private var loaded = false
+    @Environment(\.openURL) private var openURL
+    private enum Field { case width, dpi }
+    @FocusState private var field: Field?
 
     var body: some View {
         @Bindable var store = store
@@ -26,9 +29,15 @@ struct ExportSettingsView: View {
                 }
                 if widthChoice == Self.custom {
                     LabeledContent("Số pixel") {
-                        TextField("px", value: $customWidth, format: .number.grouping(.never))
+                        TextField("px", text: $customWidth)
                             .multilineTextAlignment(.trailing)
                             .numberKeyboard()
+                            .focused($field, equals: .width)
+                    }
+                    if valid(customWidth, in: ExportOptions.widthRange) == nil {
+                        Text("Nhập số từ \(String(ExportOptions.widthRange.lowerBound)) đến \(String(ExportOptions.widthRange.upperBound)).")
+                            .font(.footnote)
+                            .foregroundStyle(.red)
                     }
                 }
                 if widthChoice != Self.original {
@@ -37,7 +46,7 @@ struct ExportSettingsView: View {
             } header: {
                 Text("Kích thước")
             } footer: {
-                Text("Watermark luôn tự co giãn bằng đúng chiều ngang của ảnh xuất, chiều cao ảnh giữ nguyên tỉ lệ. Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên, trừ khi bật phóng to (phóng to làm ảnh kém nét). Cho phép \(ExportOptions.widthRange.lowerBound)–\(ExportOptions.widthRange.upperBound) px.")
+                Text("Watermark luôn tự co giãn bằng đúng chiều ngang của ảnh xuất, chiều cao ảnh giữ nguyên tỉ lệ. Ảnh nhỏ hơn mức đã chọn sẽ giữ nguyên, trừ khi bật phóng to (phóng to làm ảnh kém nét). Cho phép \(String(ExportOptions.widthRange.lowerBound))–\(String(ExportOptions.widthRange.upperBound)) px.")
             }
             .glassRows()
 
@@ -48,9 +57,15 @@ struct ExportSettingsView: View {
                 }
                 if dpiChoice == Self.custom {
                     LabeledContent("Giá trị DPI") {
-                        TextField("DPI", value: $customDPI, format: .number.grouping(.never))
+                        TextField("DPI", text: $customDPI)
                             .multilineTextAlignment(.trailing)
                             .numberKeyboard()
+                            .focused($field, equals: .dpi)
+                    }
+                    if valid(customDPI, in: ExportOptions.dpiRange) == nil {
+                        Text("Nhập số từ \(String(ExportOptions.dpiRange.lowerBound)) đến \(String(ExportOptions.dpiRange.upperBound)).")
+                            .font(.footnote)
+                            .foregroundStyle(.red)
                     }
                 }
             } header: {
@@ -60,15 +75,19 @@ struct ExportSettingsView: View {
             }
             .glassRows()
 
-            Section("Định dạng") {
+            Section {
                 Picker("Định dạng", selection: $store.options.format) {
                     ForEach(OutputFormat.allCases, id: \.self) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 VStack(alignment: .leading) {
-                    Text(verbatim: "Chất lượng \(Int((store.options.quality * 100).rounded()))%")
+                    Text("Chất lượng \(Int((store.options.quality * 100).rounded()))%")
                     Slider(value: $store.options.quality, in: 0.6...1, step: 0.05)
                 }
+            } header: {
+                Text("Định dạng")
+            } footer: {
+                Text("100% cho ảnh nét nhất nhưng file nặng. Muốn gửi nhanh qua mạng, chọn khoảng 90%.")
             }
             .glassRows()
 
@@ -81,19 +100,47 @@ struct ExportSettingsView: View {
                 Text("Ảnh đã xuất luôn có thể chia sẻ hoặc lưu vào app Tệp ở màn kết quả.")
             }
             .glassRows()
+
+            Section {
+                Button {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                } label: {
+                    LabeledContent("Ngôn ngữ") {
+                        HStack(spacing: 6) {
+                            Text("Tiếng Việt", comment: "Tên của chính ngôn ngữ đang hiển thị")
+                            Image(systemName: "arrow.up.forward.app").foregroundStyle(Brand.accent).accessibilityHidden(true)
+                        }
+                    }
+                }
+                .foregroundStyle(.primary)
+                .accessibilityHint("Mở Cài đặt")
+            } footer: {
+                Text("App dùng ngôn ngữ và cỡ chữ của máy. Muốn đổi riêng cho app, chạm để mở Cài đặt rồi chọn Ngôn ngữ. Nếu không thấy mục này, hãy thêm ngôn ngữ thứ hai trong Cài đặt chung của máy.")
+            }
+            .glassRows()
         }
         .ambientFormBackground()
         .navigationTitle("Thiết lập xuất")
         .inlineNavigationTitle()
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Spacer()
+                Button("Xong") { field = nil }
+            }
+        }
         .onAppear(perform: loadChoices)
         .onChange(of: widthChoice) { applyWidth() }
-        .onChange(of: customWidth) { applyWidth() }
         .onChange(of: dpiChoice) { applyDPI() }
-        .onChange(of: customDPI) { applyDPI() }
+        // Chỉ ghi số khi gõ xong (rời ô hoặc rời màn), không ghi các số dở dang trong lúc gõ.
+        .onChange(of: field) { commitNumbers() }
         .onDisappear {
-            // Kẹp giá trị tuỳ chỉnh ngoài miền khi rời màn.
+            commitNumbers()
             store.options = store.options.validated()
         }
+    }
+
+    private func valid(_ text: String, in range: ClosedRange<Int>) -> Int? {
+        Int(text).flatMap { range.contains($0) ? $0 : nil }
     }
 
     private func loadChoices() {
@@ -105,7 +152,7 @@ struct ExportSettingsView: View {
                 widthChoice = width
             } else {
                 widthChoice = Self.custom
-                customWidth = width
+                customWidth = String(width)
             }
         } else {
             widthChoice = Self.original
@@ -114,21 +161,36 @@ struct ExportSettingsView: View {
             dpiChoice = options.dpi
         } else {
             dpiChoice = Self.custom
-            customDPI = options.dpi
+            customDPI = String(options.dpi)
         }
+    }
+
+    /// Số không hợp lệ thì trả ô về giá trị đang dùng.
+    private func commitNumbers() {
+        applyWidth()
+        applyDPI()
+        if field != .width, valid(customWidth, in: ExportOptions.widthRange) == nil {
+            customWidth = String(store.options.targetWidth ?? 2048)
+        }
+        if field != .dpi, valid(customDPI, in: ExportOptions.dpiRange) == nil { customDPI = String(store.options.dpi) }
     }
 
     private func applyWidth() {
         guard loaded else { return }
         switch widthChoice {
         case Self.original: store.options.targetWidth = nil
-        case Self.custom: store.options.targetWidth = customWidth
+        case Self.custom:
+            if field != .width, let width = valid(customWidth, in: ExportOptions.widthRange) { store.options.targetWidth = width }
         default: store.options.targetWidth = widthChoice
         }
     }
 
     private func applyDPI() {
         guard loaded else { return }
-        store.options.dpi = dpiChoice == Self.custom ? customDPI : dpiChoice
+        if dpiChoice != Self.custom {
+            store.options.dpi = dpiChoice
+        } else if field != .dpi, let dpi = valid(customDPI, in: ExportOptions.dpiRange) {
+            store.options.dpi = dpi
+        }
     }
 }

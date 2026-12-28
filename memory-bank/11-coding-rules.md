@@ -8,6 +8,6 @@
 4. **Quyền tối thiểu**: giữ `PhotosPicker` (không quyền đọc) và quyền add-only. Muốn thêm quyền mới (ví dụ để tạo album) phải hỏi chủ dự án trước, vì đó là đánh đổi quyền riêng tư.
 5. **Không tin dữ liệu đầu vào**: giá trị thiết lập luôn qua `validated()`/`clamped*`. File ảnh luôn qua `makeSource`/`orientedSize` (có giới hạn kích thước). Tên file kho luôn qua `storedURL`.
 6. **Xuất hàng loạt phải tuần tự** và một ảnh lỗi không được dừng cả loạt.
-7. **Giao diện**: native iOS, tiếng Việt. Số kỹ thuật dùng `Text(verbatim:)`. API chỉ có trên iOS bọc `#if os(iOS)` qua modifier trong `Brand.swift`.
+7. **Giao diện**: native iOS, mọi câu chữ có đủ tiếng Việt và tiếng Anh trong `Localizable.xcstrings`, cỡ chữ theo máy. Số kỹ thuật dùng `Text(verbatim:)`. API chỉ có trên iOS bọc `#if os(iOS)` qua modifier trong `Brand.swift`.
 8. **Sau khi sửa giao diện**: build lại bằng `xcodebuild`, chạy trên Simulator và chụp màn hình kiểm tra trước khi báo xong.
 9. **Mỗi thay đổi** phải cập nhật tệp memory-bank liên quan và thêm mục vào `10-development-history.md`.

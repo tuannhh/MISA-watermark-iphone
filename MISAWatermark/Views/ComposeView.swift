@@ -13,7 +13,17 @@ struct ComposeView: View {
     @State private var showAddTemplate = false
     @State private var previewItem: PhotosPickerItem?
     @State private var alertMessage: String?
+    /// Loạt đang xuất và loạt vừa lưu xong, để hỏi lại trước khi tạo bản trùng.
+    @State private var running: Batch?
+    @State private var lastSaved: Batch?
+    @State private var lastSavedCount = 0
+    @State private var confirmDuplicate = false
+    @State private var photoAccessDenied = false
+    @Environment(\.openURL) private var openURL
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// iPad, hoặc cỡ chữ trợ năng (thanh trên sẽ cắt cụt tiêu đề): đặt tiêu đề trong nội dung để chữ xuống dòng được.
+    private var titleInContent: Bool { horizontalSizeClass == .regular || dynamicTypeSize.isAccessibilitySize }
 
     /// Kích thước co giãn theo cỡ chữ của máy.
     @ScaledMetric(relativeTo: .footnote) private var chipWidth: CGFloat = 176
@@ -23,6 +33,16 @@ struct ComposeView: View {
     private var columns: [GridItem] {
         let minimum: CGFloat = horizontalSizeClass == .regular ? 170 : 96
         return [GridItem(.adaptive(minimum: minimum), spacing: 10)]
+    }
+
+    private struct Batch: Equatable {
+        let items: [PhotosPickerItem]
+        let template: WatermarkTemplate?
+        let options: ExportOptions
+    }
+
+    private var batch: Batch {
+        Batch(items: session.items, template: library.selected, options: settings.options)
     }
 
     private var currentSpec: WatermarkSpec? {
@@ -46,7 +66,7 @@ struct ComposeView: View {
             }
             .background(AmbientBackground())
             .navigationTitle("Chèn watermark")
-            .navigationBarTitleDisplayMode(horizontalSizeClass == .regular ? .inline : .large)
+            .toolbarTitleDisplayMode(titleInContent ? .inline : .large)
             .toolbar {
                 BrandLogoToolbar()
                 if !session.items.isEmpty {
@@ -57,13 +77,30 @@ struct ComposeView: View {
             }
             .bottomBar { exportBar }
             .navigationDestination(item: $previewItem) { item in
-                PhotoPreviewView(item: item, spec: currentSpec, options: settings.options)
+                PhotoPreviewView(session: session, spec: currentSpec, options: settings.options, current: item)
             }
             .sheet(isPresented: $showExport) {
-                ExportProgressView(exporter: exporter)
+                ExportProgressView(exporter: exporter, session: session)
             }
             .sheet(isPresented: $showAddTemplate) {
                 AddWatermarkView()
+            }
+            .onChange(of: exporter.phase) { rememberSaved() }
+            .onChange(of: exporter.savedCount) { rememberSaved() }
+            .alert("Tạo thêm bản trùng?", isPresented: $confirmDuplicate) {
+                Button("Huỷ", role: .cancel) {}
+                Button("Vẫn xuất") { checkAccessThenExport() }
+            } message: {
+                Text("\(lastSavedCount) ảnh trong loạt này vừa được lưu vào app Ảnh. Xuất lại sẽ có hai bản.")
+            }
+            .alert("Chưa được phép lưu vào app Ảnh", isPresented: $photoAccessDenied) {
+                Button("Mở Cài đặt") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+                }
+                Button("Vẫn xuất để chia sẻ") { startExport(savingToPhotos: false) }
+                Button("Huỷ", role: .cancel) {}
+            } message: {
+                Text("Trong Cài đặt, chọn Ảnh rồi cho phép thêm ảnh. App sẽ mở lại và bạn cần chọn lại ảnh. Hoặc cứ xuất, sau đó chia sẻ hoặc lưu vào app Tệp.")
             }
             .onChange(of: session.items) { session.refresh(spec: currentSpec) }
             .onChange(of: library.selected) { session.refresh(spec: currentSpec) }
@@ -84,7 +121,7 @@ struct ComposeView: View {
     private var intro: some View {
         VStack(alignment: .leading, spacing: 6) {
             // iPad: thanh trên chỉ hiện logo, nên tiêu đề nằm trong nội dung, thẳng hàng với các thẻ.
-            if horizontalSizeClass == .regular {
+            if titleInContent {
                 Text("Chèn watermark")
                     .font(.largeTitle.weight(.bold))
                     .accessibilityAddTraits(.isHeader)
@@ -159,7 +196,7 @@ struct ComposeView: View {
                     .foregroundStyle(Brand.accent)
                 Text("Thêm mẫu")
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Brand.accent)
             }
             .padding(10)
             .frame(minWidth: 96, maxHeight: .infinity)
@@ -178,7 +215,7 @@ struct ComposeView: View {
         VStack(alignment: .leading, spacing: 14) {
             StepHeader(number: 2,
                        title: "Chọn ảnh",
-                       subtitle: session.items.isEmpty ? "Tối đa \(PhotoSession.maxPhotos) ảnh mỗi lần" : "Đã chọn \(session.items.count) ảnh") {
+                       subtitle: session.items.isEmpty ? String(localized: "Tối đa \(PhotoSession.maxPhotos) ảnh mỗi lần") : String(localized: "Đã chọn \(session.items.count) ảnh")) {
                 if !session.items.isEmpty {
                     Button("Bỏ hết", role: .destructive) {
                         withAnimation(.snappy) { session.removeAll() }
@@ -191,25 +228,55 @@ struct ComposeView: View {
                     .buttonStyle(.plain)
             } else {
                 LazyVGrid(columns: columns, spacing: 10) {
-                    ForEach(session.items, id: \.self) { item in
-                        PhotoCell(
-                            preview: session.previews[PhotoSession.key(for: item)],
-                            failed: session.failedKeys.contains(PhotoSession.key(for: item))
-                        )
-                        .onTapGesture { previewItem = item }
-                        .contextMenu {
-                            Button(role: .destructive) { session.remove(item) } label: {
-                                Label("Bỏ ảnh này", systemImage: "trash")
-                            }
-                        }
+                    ForEach(Array(session.items.enumerated()), id: \.element) { index, item in
+                        photoCell(item, number: index + 1)
                     }
                 }
-                Text("Chạm vào ảnh để xem lớn. Nhấn giữ để bỏ ảnh.")
+                if !session.markedItems.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("\(session.markedItems.count) ảnh do app xuất ra trước đó, đã có watermark. Xuất lại sẽ thành hai watermark.", systemImage: "exclamationmark.triangle.fill")
+                            .font(.footnote)
+                            .foregroundStyle(.orange)
+                        Button("Bỏ các ảnh này") { withAnimation(.snappy) { session.removeMarked() } }
+                            .font(.subheadline.weight(.medium))
+                            .frame(minHeight: 44)
+                    }
+                }
+                Text("Chạm vào ảnh để xem lớn, chạm dấu ✕ để bỏ ảnh.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
         }
         .glassCard()
+    }
+
+    private func photoCell(_ item: PhotosPickerItem, number: Int) -> some View {
+        let key = PhotoSession.key(for: item)
+        let failed = session.failedKeys.contains(key)
+        let marked = session.markedKeys.contains(key)
+        return Button { previewItem = item } label: {
+            PhotoCell(preview: session.previews[key], failed: failed, marked: marked)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(failed ? "Ảnh \(number) trên \(session.items.count), không đọc được" : "Ảnh \(number) trên \(session.items.count)")
+        .accessibilityValue(marked ? Text("Đã có watermark") : Text(verbatim: ""))
+        .accessibilityHint("Xem lớn")
+        .accessibilityAction(named: "Bỏ ảnh này") { session.remove(item) }
+        .overlay(alignment: .topTrailing) {
+            // Vùng chạm 44 pt, hình tròn nhìn thấy chỉ 26 pt.
+            Button { withAnimation(.snappy) { session.remove(item) } } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 26, height: 26)
+                    .background(.black.opacity(0.55), in: Circle())
+                    .padding(6)
+                    .frame(width: 44, height: 44, alignment: .topTrailing)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHidden(true)
+        }
     }
 
     private var emptyPhotos: some View {
@@ -294,12 +361,14 @@ struct ComposeView: View {
 
     private var exportBar: some View {
         Button {
-            startExport()
+            if settings.saveToPhotos, lastSaved == batch { confirmDuplicate = true } else { checkAccessThenExport() }
         } label: {
             Label(session.items.isEmpty ? "Xuất ảnh" : "Xuất \(session.items.count) ảnh",
                   systemImage: "square.and.arrow.down.on.square")
         }
         .buttonStyle(BrandButtonStyle())
+        // Nút nằm cố định ở đáy: chặn cỡ chữ để không che mất nội dung.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .disabled(session.items.isEmpty || library.selected == nil)
         .readableWidth(Layout.actionWidth)
         .padding(.horizontal, 20)
@@ -307,11 +376,27 @@ struct ComposeView: View {
         .padding(.bottom, 10)
     }
 
-    private func startExport() {
+    /// Kể cả loạt dừng giữa chừng: xuất lại nguyên loạt cũng tạo bản trùng của phần đã lưu.
+    private func rememberSaved() {
+        guard !exporter.isRunning, exporter.savedCount > 0 else { return }
+        lastSaved = running
+        lastSavedCount = exporter.savedCount
+    }
+
+    /// Hỏi quyền TRƯỚC khi xuất: đổi quyền trong Cài đặt làm iOS đóng app, ảnh vừa xuất sẽ mất.
+    private func checkAccessThenExport() {
+        guard settings.saveToPhotos else { return startExport(savingToPhotos: false) }
+        Task {
+            if await PhotoSaver.requestAddAccess() { startExport(savingToPhotos: true) } else { photoAccessDenied = true }
+        }
+    }
+
+    private func startExport(savingToPhotos: Bool) {
         guard let template = library.selected else { return }
         do {
             let spec = try library.spec(for: template)
-            exporter.start(items: session.items, spec: spec, options: settings.options, saveToPhotos: settings.saveToPhotos)
+            running = batch
+            exporter.start(items: session.items, spec: spec, options: settings.options, saveToPhotos: savingToPhotos)
             showExport = true
         } catch {
             alertMessage = error.localizedDescription
@@ -322,6 +407,8 @@ struct ComposeView: View {
 private struct PhotoCell: View {
     let preview: CGImage?
     let failed: Bool
+    /// Ảnh do app xuất ra trước đó, đã có watermark.
+    let marked: Bool
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
@@ -340,7 +427,17 @@ private struct PhotoCell: View {
                 }
             }
             .clipShape(shape)
-            .overlay(shape.strokeBorder(Brand.hairline, lineWidth: 1))
+            .overlay(shape.strokeBorder(marked ? AnyShapeStyle(.orange) : AnyShapeStyle(Brand.hairline), lineWidth: marked ? 2 : 1))
+            .overlay(alignment: .bottomLeading) {
+                if marked {
+                    Image(systemName: "exclamationmark")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 24, height: 24)
+                        .background(.orange, in: Circle())
+                        .padding(6)
+                }
+            }
             .shadow(color: Brand.shadow, radius: 6, y: 3)
             .contentShape(shape)
     }

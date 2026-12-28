@@ -11,7 +11,7 @@ App không có máy chủ, không đăng nhập, không phân quyền vai trò. 
 
 - Chọn ảnh qua `PhotosPicker`, nên **không xin quyền đọc** thư viện. App chỉ nhận được những ảnh người dùng tự chọn.
 - Lưu ảnh dùng quyền **add-only** (`PHPhotoLibrary.requestAuthorization(for: .addOnly)`). Hệ quả có chủ đích: app **không tạo được album riêng**, vì tạo album cần quyền đọc/ghi. Ảnh được lưu vào mục Gần đây.
-- Nếu người dùng từ chối quyền, việc xuất vẫn chạy bình thường. Màn kết quả sẽ hướng dẫn cấp quyền trong Cài đặt hoặc dùng nút Chia sẻ.
+- Nếu người dùng từ chối quyền, app hỏi trước khi xuất: mở Cài đặt, hoặc vẫn xuất để chia sẻ. Ảnh chưa lưu luôn được báo rõ ở màn kết quả.
 
 ## Dữ liệu vị trí
 

@@ -33,7 +33,7 @@ Mã nằm ở `WatermarkGeometry.outputSize`.
 Mã nằm ở `ImageMetadata`.
 
 - **Giữ lại:** EXIF (thông tin máy, ống kính, thời gian chụp), TIFF, IPTC.
-- **Cập nhật:** `PixelX/YDimension` theo kích thước mới. Orientation đặt về 1, vì pixel đã được xoay đúng chiều.
+- **Cập nhật:** TIFF Software = `MISA Watermark` (dấu của app); `PixelX/YDimension` theo kích thước mới. Orientation đặt về 1, vì pixel đã được xoay đúng chiều.
 - **Bật "Xoá vị trí GPS"** (mặc định bật): bỏ toàn bộ GPS và các trường địa danh IPTC (City, SubLocation, ProvinceState, Country).
 - **Không giữ:** MakerNote của hãng máy.
 
@@ -41,12 +41,14 @@ Mã nằm ở `ImageMetadata`.
 
 Mã nằm ở `BatchExporter`.
 
-1. Tạo mới `tmp/Exports/`.
-2. Nếu bật "Tự lưu vào app Ảnh", xin quyền **add-only** một lần cho cả lượt.
+1. Nếu bật "Tự lưu vào app Ảnh", xin quyền **add-only** TRƯỚC khi xuất. Bị từ chối thì hỏi: Mở Cài đặt / Vẫn xuất để chia sẻ / Huỷ. Phải hỏi trước vì đổi quyền trong Cài đặt làm iOS đóng app và mất ảnh vừa xuất. Loạt vừa lưu (kể cả lưu một phần) mà xuất lại y hệt thì hỏi xác nhận tạo bản trùng.
+2. Tạo mới `tmp/Exports/`. Giữ màn hình sáng và xin thêm ít thời gian chạy nền. Kiểm tra dung lượng trống trước mỗi ảnh.
 3. Xử lý **tuần tự từng ảnh**: đọc file gốc → `WatermarkRenderer.export` trên luồng nền, bọc trong `autoreleasepool` → ghi file → lưu vào Ảnh (lưu nguyên file nên giữ được DPI).
 4. Một ảnh lỗi **không dừng** cả loạt. Lỗi được ghi vào danh sách theo số thứ tự ảnh.
-5. Người dùng có thể **Dừng** giữa chừng. Các ảnh đã xong vẫn giữ lại.
-6. Màn kết quả cho biết số ảnh xuất được, số ảnh đã lưu vào Ảnh, lỗi nếu có, và có nút Chia sẻ / Lưu vào Tệp.
+5. Người dùng có thể **Dừng** giữa chừng: app làm nốt ảnh hiện tại rồi dừng, các ảnh đã xong vẫn giữ lại, và việc dừng không bị tính là lỗi.
+6. Màn kết quả cho biết số ảnh, tổng dung lượng, số ảnh đã lưu (nằm cuối app Ảnh), ảnh CHƯA lưu kèm nút lưu lại, và lỗi kèm ảnh nhỏ. Đóng khi còn ảnh chưa lưu, chưa chia sẻ thì phải xác nhận. Chỉ tính là đã chia sẻ khi hệ thống báo chia sẻ xong (`ShareSheet`), mở bảng chia sẻ rồi huỷ thì không tính.
+7. "Xong, chọn loạt ảnh mới" xoá danh sách ảnh; "Đóng" giữ nguyên; "Giữ lại N ảnh chưa xuất để làm tiếp" giữ ảnh lỗi và ảnh chưa làm tới (bấm Dừng, hết dung lượng).
+8. Ảnh do app xuất ra được ghi dấu. Chọn lại những ảnh đó thì bước 2 viền cam đúng ô ảnh, cảnh báo và cho bỏ nhanh, tránh chèn hai watermark. Ảnh đã gửi qua Zalo/Facebook mất dấu này nên không nhận ra được.
 
 Tên file xuất: `MISA_WM_<thời điểm>_<số thứ tự 3 chữ số>.<jpg|heic>`.
 

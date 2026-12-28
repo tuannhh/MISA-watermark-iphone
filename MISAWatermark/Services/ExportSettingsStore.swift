@@ -44,7 +44,7 @@ final class ExportSettingsStore {
 
     var summary: String {
         let o = options.validated()
-        let width = o.targetWidth.map { "Ngang \($0) px" } ?? "Giữ nguyên kích thước"
+        let width = o.targetWidth.map { String(localized: "Ngang \(String($0)) px") } ?? String(localized: "Giữ nguyên kích thước")
         return "\(width) · \(o.dpi) DPI · \(o.format.label) \(Int((o.quality * 100).rounded()))%"
     }
 }

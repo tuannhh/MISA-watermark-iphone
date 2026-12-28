@@ -5,7 +5,7 @@ public enum WatermarkPosition: String, Codable, CaseIterable, Sendable {
     case bottom
     case top
 
-    public var label: String { self == .bottom ? "Dưới" : "Trên" }
+    public var label: String { self == .bottom ? String(localized: "Dưới") : String(localized: "Trên") }
 }
 
 /// Bố cục watermark — phần lưu được (Codable) của một mẫu.

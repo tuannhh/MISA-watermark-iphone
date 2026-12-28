@@ -12,6 +12,8 @@ enum PhotoSaver {
     static func save(fileURL: URL) async throws {
         try await PHPhotoLibrary.shared().performChanges {
             let request = PHAssetCreationRequest.forAsset()
+            // Xếp theo lúc xuất để ảnh nằm cuối thư viện, dễ tìm. Ngày chụp gốc vẫn còn trong EXIF của file.
+            request.creationDate = Date()
             let options = PHAssetResourceCreationOptions()
             options.originalFilename = fileURL.lastPathComponent
             request.addResource(with: .photo, fileURL: fileURL, options: options)

@@ -8,6 +8,13 @@ public enum WatermarkRenderer {
     /// Ảnh gốc lớn hơn ngưỡng này bị từ chối để không làm app hết bộ nhớ.
     public static let maxSourceMegapixels = 200
 
+    public struct Preview: @unchecked Sendable {
+        public let image: CGImage
+        public let exportSize: PixelSize
+        /// Watermark bị phóng to bao nhiêu lần khi xuất; trên 1 là kém nét hơn bản gốc.
+        public let watermarkScale: Double
+    }
+
     // MARK: - Đọc ảnh
 
     public static func makeSource(_ data: Data) throws -> CGImageSource {
@@ -112,7 +119,7 @@ public enum WatermarkRenderer {
     /// `maxDisplayWidth` giới hạn kích thước vẽ để đỡ tốn bộ nhớ; trả kèm kích thước xuất thật.
     public static func renderPreview(
         sourceData: Data, watermark: WatermarkSpec?, options: ExportOptions, maxDisplayWidth: Int
-    ) throws -> (image: CGImage, exportSize: PixelSize) {
+    ) throws -> Preview {
         let options = options.validated()
         let source = try makeSource(sourceData)
         let exportSize = WatermarkGeometry.outputSize(source: try orientedSize(of: source), options: options)
@@ -122,7 +129,17 @@ public enum WatermarkRenderer {
             height: max(1, Int((Double(exportSize.height) * Double(displayWidth) / Double(exportSize.width)).rounded()))
         )
         let base = try decodeOriented(source, maxPixelSize: max(displaySize.width, displaySize.height))
-        return (try compose(base: base, canvas: displaySize, watermark: watermark), exportSize)
+        let scale = watermark.map { watermark in
+            let image = watermark.image(forCanvas: exportSize)
+            let rect = WatermarkGeometry.watermarkRect(
+                canvas: exportSize, watermark: PixelSize(width: image.width, height: image.height), layout: watermark.layout
+            )
+            return Double(rect.width) / Double(image.width)
+        }
+        return Preview(
+            image: try compose(base: base, canvas: displaySize, watermark: watermark),
+            exportSize: exportSize, watermarkScale: scale ?? 0
+        )
     }
 
     /// Xử lý trọn 1 ảnh: giải mã → resize → ghép watermark → mã hoá kèm siêu dữ liệu.
@@ -130,8 +147,10 @@ public enum WatermarkRenderer {
         let options = options.validated()
         let source = try makeSource(sourceData)
         let size = WatermarkGeometry.outputSize(source: try orientedSize(of: source), options: options)
-        let base = try decodeOriented(source, maxPixelSize: max(size.width, size.height))
-        let composed = try compose(base: base, canvas: size, watermark: watermark)
+        // Khối riêng để trả bộ nhớ ảnh gốc đã giải mã trước khi mã hoá.
+        let composed = try autoreleasepool {
+            try compose(base: decodeOriented(source, maxPixelSize: max(size.width, size.height)), canvas: size, watermark: watermark)
+        }
         let sourceProps = (CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any]) ?? [:]
         let props = ImageMetadata.outputProperties(from: sourceProps, size: size, options: options)
         return try encode(composed, properties: props, typeIdentifier: options.format.utTypeIdentifier)
@@ -145,5 +164,15 @@ public enum WatermarkRenderer {
         CGImageDestinationAddImage(destination, image, properties as CFDictionary)
         guard CGImageDestinationFinalize(destination) else { throw RenderError.encodeFailed }
         return data as Data
+    }
+}
+
+extension WatermarkRenderer {
+    /// Ảnh này do chính app xuất ra (đã có watermark).
+    public static func isOwnOutput(_ data: Data) -> Bool {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let tiff = properties[kCGImagePropertyTIFFDictionary] as? [CFString: Any] else { return false }
+        return tiff[kCGImagePropertyTIFFSoftware] as? String == ImageMetadata.marker
     }
 }

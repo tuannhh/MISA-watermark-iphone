@@ -1,12 +1,15 @@
 # MISA Watermark
 
-App iPhone chèn watermark hàng loạt cho ảnh sự kiện, chạy **hoàn toàn offline**.
+App iPhone/iPad chèn watermark hàng loạt cho ảnh sự kiện, chạy **hoàn toàn offline**.
 
 - Thiết lập và chọn mẫu watermark lưu sẵn trên máy (PNG nền trong suốt, có bản riêng cho ảnh dọc).
 - Chọn 1 hoặc nhiều ảnh (tối đa 100 ảnh mỗi lượt).
 - Watermark **tự co giãn bằng đúng chiều ngang** của từng ảnh.
 - Tuỳ chọn resize theo chiều ngang, ghi DPI, chọn JPEG/HEIC, xoá GPS.
+- Giao diện tiếng Việt và tiếng Anh, cỡ chữ theo máy.
 - Lưu vào app Ảnh (giữ DPI/EXIF) hoặc chia sẻ / lưu vào app Tệp.
+
+Bản Android nằm ở nhánh `android`.
 
 ## Bắt đầu
 
